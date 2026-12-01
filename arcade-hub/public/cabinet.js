@@ -23,12 +23,12 @@
     :host { display:block; font: 15px/1.5 Inter, system-ui, -apple-system, sans-serif; color: var(--text); }
     * { box-sizing: border-box; }
     .head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:18px; }
-    .title { font: 400 clamp(24px,4vw,34px)/1.1 'Archivo Black', Impact, sans-serif; margin:0; letter-spacing:.5px; }
+    .title { font: 400 clamp(16px,3vw,30px)/1.3 var(--titleFont, 'Archivo Black', Impact, sans-serif); margin:0; color: var(--text); text-shadow: 3px 3px 0 var(--accent2); }
     .count { color: var(--muted); font-size: 13px; }
     .grid { display:grid; gap:16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
-    .game { background: var(--panel); border: 2px solid #ffffff14; border-radius: 16px; overflow:hidden; display:flex; flex-direction:column; }
+    .game { background: var(--panel); border: 2px solid #ffffff14; border-radius: 4px; overflow:hidden; display:flex; flex-direction:column; }
     .game.featured { border-color: var(--accent); }
-    .screen { aspect-ratio: 4/3; background: repeating-linear-gradient(0deg, #ffffff06 0 2px, transparent 2px 4px), radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--accent) 35%, var(--bg)), var(--bg) 70%); display:grid; place-items:center; position:relative; }
+    .screen { aspect-ratio: 1; background: repeating-linear-gradient(0deg, #ffffff06 0 2px, transparent 2px 4px), radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--accent) 35%, var(--bg)), var(--bg) 70%); display:grid; place-items:center; position:relative; }
     .screen img { width:100%; height:100%; object-fit:cover; }
     .screen { container-type: inline-size; }
     .screen .glyph { overflow-wrap: anywhere; font: 400 clamp(18px, 13cqi, 34px)/1.05 'Archivo Black', Impact, sans-serif; color: var(--text); opacity:.85; text-shadow: 3px 3px 0 var(--accent2); padding: 0 12px; text-align:center; }
@@ -39,7 +39,7 @@
     .body p { margin:0; color: var(--muted); font-size: 14px; }
     .by { font-size: 12px; text-transform:uppercase; letter-spacing:1px; color: var(--muted); }
     .play { margin-top:auto; padding-top: 12px; }
-    .play a, .play span { display:inline-flex; justify-content:center; width:100%; padding: 11px 14px; border-radius: 999px; font: 700 14px/1 Inter, sans-serif; text-decoration:none; }
+    .play a, .play span { display:inline-flex; justify-content:center; width:100%; padding: 12px 14px; border-radius: 0; font: 400 11px/1 var(--titleFont, Inter, sans-serif); text-decoration:none; text-transform: uppercase; }
     .play a { background: var(--accent); color: #111; }
     .play a:hover { filter: brightness(1.08); }
     .play span { border: 2px solid #ffffff22; color: var(--muted); }
@@ -69,7 +69,7 @@
 
     // Theme comes from the catalog, so each site's arcade looks like that site.
     const t = info.theme || {};
-    for (const k of ['bg', 'panel', 'text', 'muted', 'accent', 'accent2']) if (t[k]) host.style.setProperty('--' + k, t[k]);
+    for (const k of ['bg', 'panel', 'text', 'muted', 'accent', 'accent2', 'titleFont']) if (t[k]) host.style.setProperty('--' + k, t[k]);
 
     let games = (cat.games || []).filter(g => g.cabinets && g.cabinets[cab]);
     if (host.dataset.show === 'featured') games = games.filter(g => g.cabinets[cab].featured);
@@ -88,8 +88,10 @@
       if (g.thumb) { const i = h('img'); i.src = new URL(g.thumb, hub).href; i.alt = ''; i.loading = 'lazy'; s.append(i); }
       else s.append(h('div', 'glyph', g.title.replace(/[\[\]]/g, '')));
       if (g.status !== 'live') s.append(h('span', 'badge', 'Coming soon'));
+      else if (g.new) s.append(h('span', 'badge', 'New'));
       else if (g.cabinets[cab].featured) s.append(h('span', 'badge', 'Featured'));
       if (g.kids) s.append(h('span', 'badge kids', 'For kids'));
+      else if (g.age) s.append(h('span', 'badge kids', g.age));
       c.append(s);
 
       const b = h('div', 'body');
@@ -98,7 +100,7 @@
       if (g.blurb) b.append(h('p', null, g.blurb));
       const p = h('div', 'play');
       if (g.status === 'live' && g.url) {
-        const a = h('a', null, 'Play');
+        const a = h('a', null, 'Press start');
         const u = new URL(g.url, hub);
         u.searchParams.set('cab', cab);
         a.href = u.href;

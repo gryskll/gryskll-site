@@ -1,25 +1,150 @@
 {
-  "_readme": "One entry per collectible. 'squarePath' is the product's path on the Square Online store (the part after storeBase in js/config.js). Copy it from the product page once Yani has created the item in Square. 'image' is optional; without it the card shows the skull. Prices are placeholders until they come from Square. 'status' is one of: available, limited, coming, sold-out.",
+  "_readme": "One entry per collectible. 'squarePath' is the product's path on the Square Online store (the part after storeBase in js/config.js); copy it from the product page once Yani has created the item. 'art' is the photo's path on the image host (same as catalog.json); without it the card shows the RedSKLL mark. Prices are placeholders until they come from Square. 'status': available, limited, coming, sold-out.",
   "collections": [
-    { "id": "tees", "label": "Collectible Tees" },
-    { "id": "summer-soulstice", "label": "Summer Soulstice" },
-    { "id": "outerwear", "label": "Hoodies" },
-    { "id": "headwear", "label": "SKLL Caps & GRYSKLLies" },
-    { "id": "mugs", "label": "Mean Mugs" },
-    { "id": "capsules", "label": "CSTL Capsules" }
+    {
+      "id": "mcp",
+      "label": "McCain Chose Palin"
+    },
+    {
+      "id": "outerwear",
+      "label": "Hoodies"
+    },
+    {
+      "id": "tees",
+      "label": "Collectible Tees"
+    },
+    {
+      "id": "summer-soulstice",
+      "label": "Summer Soulstice"
+    },
+    {
+      "id": "headwear",
+      "label": "SKLL Caps & GRYSKLLies"
+    },
+    {
+      "id": "mugs",
+      "label": "Mean Mugs"
+    },
+    {
+      "id": "capsules",
+      "label": "CSTL Capsules"
+    }
   ],
   "items": [
-    { "name": "DreamWorks Limited Edition Collectible Tee", "collection": "tees", "price": "[price]", "status": "limited", "squarePath": "/product/[dreamworks-tee]", "note": "GRYSKLL Meets Tha Beggas, Issue #1" },
-    { "name": "Think So? Limited Edition Collectible Tee", "collection": "tees", "price": "[price]", "status": "limited", "squarePath": "/product/[think-so-tee]", "note": "GRYSKLL Meets Tha Beggas, Issue #2" },
-    { "name": "On My ISH Drop Shadow Limited Edition Collectible Tee", "collection": "tees", "price": "[price]", "status": "limited", "squarePath": "/product/[on-my-ish-tee]", "note": "ISH: Identity, Systems, Habits" },
-    { "name": "GRYSKLL GRYScale Limited Edition Collectible Tee", "collection": "tees", "price": "[price]", "status": "limited", "squarePath": "/product/[gryscale-tee]" },
-    { "name": "The Beauty Limited Edition Collectible Tee", "collection": "summer-soulstice", "price": "[price]", "status": "limited", "squarePath": "/product/[the-beauty-tee]" },
-    { "name": "Better Moves \"On My Ish\" Limited 1st Edition Collectible Tee", "collection": "summer-soulstice", "price": "[price]", "status": "limited", "squarePath": "/product/[better-moves-tee]" },
-    { "name": "I'll Forget a Whole MFer Limited Edition Collectible Tee", "collection": "summer-soulstice", "price": "[price]", "status": "limited", "squarePath": "/product/[whole-mfer-tee]" },
-    { "name": "Line for Lines Hoodie", "collection": "outerwear", "price": "[price]", "status": "limited", "squarePath": "/product/[line-for-lines-hoodie]" },
-    { "name": "B-Side SKLL Cap", "collection": "headwear", "price": "[price]", "status": "available", "squarePath": "/product/[b-side-skll-cap]", "note": "Snapback" },
-    { "name": "GRYSKLLie", "collection": "headwear", "price": "[price]", "status": "available", "squarePath": "/product/[gryskllie]", "note": "Winter skully" },
-    { "name": "GRYSKLL Mean Mug", "collection": "mugs", "price": "[price]", "status": "available", "squarePath": "/product/[mean-mug]" },
-    { "name": "CSTL Capsule: WGRY Volume 2", "collection": "capsules", "price": "[price]", "status": "coming", "squarePath": "", "note": "Gift box with a cassette inside. Arrives with WGRY Volume 2." }
+    {
+      "name": "RedSKLL Hoodie",
+      "collection": "outerwear",
+      "price": "[price]",
+      "status": "limited",
+      "squarePath": "/product/[redskll-hoodie]",
+      "art": "1790041647761-M8YN61O1FEL168NK9FEK/unisex-premium-pullover-hoodie-black-front-6ab1dab35bbb9.png"
+    },
+    {
+      "name": "| human inclusion | SKLL Cap",
+      "collection": "headwear",
+      "price": "[price]",
+      "status": "limited",
+      "squarePath": "/product/[human-inclusion-cap]",
+      "art": "1790083088616-NLUGTXE6E6AX3OQ6MDA3/retro-trucker-hat-red-front-6ab27e5826abc.png"
+    },
+    {
+      "name": "We the eviL Line for Lines Hoodies",
+      "collection": "outerwear",
+      "price": "[price]",
+      "status": "limited",
+      "squarePath": "/product/[we-the-evil-hoodie]",
+      "art": "1791802719276-D55TW9TTFQZ6FS1LK1CL/unisex-premium-pullover-hoodie-team-royal-back-6accbd4f7b81a.png"
+    },
+    {
+      "name": "McCain Chose Palin 2nd Edition Collectibles",
+      "collection": "mcp",
+      "price": "[price]",
+      "status": "limited",
+      "squarePath": "/[mccain-chose-palin-collection]",
+      "note": "Shop purchases count toward the push."
+    },
+    {
+      "name": "DreamWorks Limited Edition Collectible Tee",
+      "collection": "tees",
+      "price": "[price]",
+      "status": "limited",
+      "squarePath": "/product/[dreamworks-tee]",
+      "note": "GRYSKLL Meets Tha Beggas, Issue #1"
+    },
+    {
+      "name": "Think So? Limited Edition Collectible Tee",
+      "collection": "tees",
+      "price": "[price]",
+      "status": "limited",
+      "squarePath": "/product/[think-so-tee]",
+      "note": "GRYSKLL Meets Tha Beggas, Issue #2"
+    },
+    {
+      "name": "On My ISH Drop Shadow Limited Edition Collectible Tee",
+      "collection": "tees",
+      "price": "[price]",
+      "status": "limited",
+      "squarePath": "/product/[on-my-ish-tee]",
+      "note": "ISH: Identity, Systems, Habits"
+    },
+    {
+      "name": "GRYSKLL GRYScale Limited Edition Collectible Tee",
+      "collection": "tees",
+      "price": "[price]",
+      "status": "limited",
+      "squarePath": "/product/[gryscale-tee]"
+    },
+    {
+      "name": "The Beauty Limited Edition Collectible Tee",
+      "collection": "summer-soulstice",
+      "price": "[price]",
+      "status": "limited",
+      "squarePath": "/product/[the-beauty-tee]"
+    },
+    {
+      "name": "Better Moves \"On My Ish\" Limited 1st Edition Collectible Tee",
+      "collection": "summer-soulstice",
+      "price": "[price]",
+      "status": "limited",
+      "squarePath": "/product/[better-moves-tee]"
+    },
+    {
+      "name": "I'll Forget a Whole MFer Limited Edition Collectible Tee",
+      "collection": "summer-soulstice",
+      "price": "[price]",
+      "status": "limited",
+      "squarePath": "/product/[whole-mfer-tee]"
+    },
+    {
+      "name": "B-Side SKLL Cap",
+      "collection": "headwear",
+      "price": "[price]",
+      "status": "available",
+      "squarePath": "/product/[b-side-skll-cap]",
+      "note": "Snapback"
+    },
+    {
+      "name": "GRYSKLLie",
+      "collection": "headwear",
+      "price": "[price]",
+      "status": "available",
+      "squarePath": "/product/[gryskllie]",
+      "note": "Winter skully"
+    },
+    {
+      "name": "GRYSKLL Mean Mug",
+      "collection": "mugs",
+      "price": "[price]",
+      "status": "available",
+      "squarePath": "/product/[mean-mug]"
+    },
+    {
+      "name": "CSTL Capsule: WGRY Volume 2",
+      "collection": "capsules",
+      "price": "[price]",
+      "status": "coming",
+      "squarePath": "",
+      "note": "Gift box with a cassette inside. Arrives with WGRY Volume 2."
+    }
   ]
 }

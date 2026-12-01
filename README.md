@@ -2,19 +2,21 @@
 
 The new GRYSKLL website, replacing Squarespace. Plain HTML, CSS and JavaScript, no build step, served by a Cloudflare Worker.
 
-**Status: mockup (v0.1.0-mockup).** Every page shows a yellow mockup banner, search engines are kept out, and anything in [brackets] is a placeholder. Nothing points at gryskll.com yet.
+**Status: mockup (v0.2.0-mockup).** The look copies the live gryskll.com home and /mcp pages and the McCain Chose Palin brand sheet (Red #8F0707, White, Frosted Mint #C2E9FF, Courier).  Every page shows a yellow mockup banner, search engines are kept out, and anything in [brackets] is a placeholder. Nothing points at gryskll.com yet.
 
 ## Pages
 
 | Address | What it is |
 |---|---|
-| `/` | Home |
-| `/music/` | The GRYSKLL Saga and recent releases |
-| `/crew/` | All 16 members |
-| `/shop/` | Collectibles, linking into the Square Online store (SHOP.md) |
-| `/services/` | Work with the crew, with an inquiry form (draft list, needs Leadership's yes) |
+| `/` | Home, copied from the live home page |
+| `/mcp/` | McCain Chose Palin, copied from the live /mcp page |
+| `/the-gryskll-saga/` | The GRYSKLL Saga and the full catalog |
+| `/gcu-collabs/` | GCU Collabs, including GRYSKLL Meets Tha Beggas |
 | `/arcade/` | GRYSKLL Arcade, drawn from the shared arcade hub (ARCADE.md) |
-| `/bettermoves/`, `/gryspace/`, `/gradeskll/`, `/gryskll-meets-tha-beggas/`, `/listening-study/` | Programs |
+| `/shop/` | Collectibles, linking into the Square Online store (SHOP.md) |
+| `/services/` | Work with the crew (draft list, needs Leadership's yes) |
+| `/about/` | The crew |
+| `/bettermoves/`, `/gryspace/`, `/gradeskll/` | Crewmunity programs |
 
 Addresses match the Squarespace ones where they existed, so old links keep working.
 
@@ -24,6 +26,8 @@ Addresses match the Squarespace ones where they existed, so old links keep worki
 - `public/js/config.js`: every outside link, the store address, the arcade hub address, the version, and the mockup switch.
 - `public/js/site.js`: header and footer for every page.
 - `public/data/collectibles.json`: the shop list. Yani or anyone can edit it without touching code.
+- `public/data/catalog.json`: every release, newest first, with its cover.
+- Artwork still lives on Squarespace's image host. `scripts/pull-art.sh` copies it into `public/img/art/` (run it on your own computer before Squarespace is cancelled), then set `localArt: true` in `js/config.js`.
 - `public/_headers`: security settings. `public/_redirects`: old Squarespace addresses.
 - `arcade-hub/`: the shared arcade, ready to move to its own repository.
 - `tests/site.spec.mjs`: clicks through every page at phone and desktop size.

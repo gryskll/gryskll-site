@@ -1,89 +1,43 @@
-// Shop page. Reads data/collectibles.json and links each card to its product
-// page in the Square Online store. Nothing is sold on this site directly, so
-// Square Online and its Printful connection keep handling every order.
+// Shop page. Reads data/collectibles.json; every Get it button opens that item in the
+// Square Online store, so Square and Printful keep handling orders.
 (async function () {
   const C = window.GRYSKLL;
   const grid = document.getElementById('products');
   const filters = document.getElementById('filters');
-  document.getElementById('store-link').href = C.storeBase;
-
   const LABEL = { available: 'Available', limited: 'Limited run', coming: 'Coming soon', 'sold-out': 'Sold out' };
-
   let data;
-  try {
-    data = await (await fetch('/data/collectibles.json', { cache: 'no-cache' })).json();
-  } catch (e) {
-    grid.innerHTML = '';
-    const p = document.createElement('p');
-    p.className = 'muted';
-    p.textContent = 'The collectibles list did not load. The full store still works.';
-    grid.append(p);
-    return;
-  }
+  try { data = await (await fetch('/data/collectibles.json', { cache: 'no-cache' })).json(); }
+  catch (e) { grid.innerHTML = ''; const p = document.createElement('p'); p.className = 'muted'; p.textContent = 'The collectibles list did not load. The full store still works.'; grid.append(p); return; }
 
-  // Text from the data file is always inserted as text, never as HTML.
+  const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   function card(item) {
-    const a = document.createElement('article');
-    a.className = 'card product';
-    a.dataset.collection = item.collection;
-
-    const art = document.createElement('div');
-    art.className = 'art';
-    const img = document.createElement('img');
-    img.src = item.image || '/img/skull.png';
-    img.alt = '';
-    img.loading = 'lazy';
-    art.append(img);
-    const tag = document.createElement('span');
-    tag.className = 'tag' + (item.status === 'coming' ? ' green' : item.status === 'sold-out' ? ' rust' : '');
-    tag.textContent = LABEL[item.status] || '';
-    art.append(tag);
-
-    const body = document.createElement('div');
-    body.className = 'body';
-    const h = document.createElement('h3');
-    h.textContent = item.name;
-    body.append(h);
-    if (item.note) { const n = document.createElement('p'); n.className = 'muted'; n.textContent = item.note; body.append(n); }
-    const price = document.createElement('p');
-    price.className = 'price';
-    price.textContent = item.price;
-    body.append(price);
-
-    const row = document.createElement('div');
-    row.className = 'btn-row';
-    const btn = document.createElement('a');
-    btn.className = 'btn small';
-    if (item.status === 'coming' || item.status === 'sold-out' || !item.squarePath) {
-      btn.className += ' ghost';
-      btn.textContent = item.status === 'sold-out' ? 'Sold out' : 'Coming soon';
-      btn.setAttribute('aria-disabled', 'true');
-      btn.removeAttribute('href');
-    } else {
-      btn.href = C.storeBase + item.squarePath;
-      btn.textContent = 'Get it';
-    }
-    row.append(btn);
-    body.append(row);
-
-    a.append(art, body);
+    const a = mk('article', 'product'); a.dataset.collection = item.collection;
+    const pic = mk('div', 'pic');
+    const img = mk('img'); img.alt = ''; img.loading = 'lazy';
+    if (item.art) img.src = window.artUrl(item.art, 600); else { img.src = '/img/redskll.png'; img.className = 'mark'; }
+    pic.append(img, mk('span', 'pill' + (item.status === 'limited' ? ' limited' : ''), LABEL[item.status] || ''));
+    const body = mk('div', 'body');
+    body.append(mk('h3', null, item.name));
+    if (item.note) body.append(mk('p', null, item.note));
+    body.append(mk('p', 'price', item.price));
+    const row = mk('div', 'btn-row');
+    const btn = mk('a', 'btn small');
+    if (item.status === 'coming' || item.status === 'sold-out' || !item.squarePath) { btn.textContent = item.status === 'sold-out' ? 'Sold out' : 'Coming soon'; btn.setAttribute('aria-disabled', 'true'); }
+    else { btn.href = C.storeBase + item.squarePath; btn.textContent = 'Get it'; btn.classList.add('solid'); }
+    row.append(btn); body.append(row);
+    a.append(pic, body);
     return a;
   }
-
-  function render(filter) {
+  function render(f) {
     grid.innerHTML = '';
-    data.items.filter(i => !filter || i.collection === filter).forEach(i => grid.append(card(i)));
-    filters.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.f || '') === (filter || ''))));
+    data.items.filter(i => !f || i.collection === f).forEach(i => grid.append(card(i)));
+    filters.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === (f || ''))));
   }
-
-  const all = [{ id: '', label: 'Everything' }, ...data.collections];
-  all.forEach(c => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.dataset.f = c.id;
-    b.textContent = c.label;
-    b.addEventListener('click', () => render(c.id));
+  [{ id: '', label: 'Everything' }, ...data.collections].forEach(c => {
+    const b = mk('button', null, c.label); b.type = 'button'; b.dataset.f = c.id;
+    b.addEventListener('click', () => { render(c.id); history.replaceState(null, '', c.id ? '#' + c.id : location.pathname); });
     filters.append(b);
   });
-  render('');
+  const start = location.hash.slice(1);
+  render(data.collections.some(c => c.id === start) ? start : '');
 })();

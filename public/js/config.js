@@ -1,16 +1,22 @@
 // Site settings in one place. Change a link here and every page picks it up.
 // Anything in [brackets] is a placeholder waiting on its value.
 window.GRYSKLL = {
-  version: '0.1.0-mockup',
-  mockup: true, // shows the yellow "mockup" banner on every page. Set to false at launch.
+  version: '0.2.0-mockup',
+  mockup: true, // shows the mint "mockup" banner on every page. Set to false at launch.
 
-  // The Square Online store. Free plan address until (and unless) a paid Square plan
-  // lets shop.gryskll.com point there. Product links in data/collectibles.json build on this.
+  // Artwork. Today it's still served from Squarespace. Run scripts/pull-art.sh once to copy
+  // every piece into public/img/art/, then set localArt to true. Do this before Squarespace
+  // is cancelled, or the covers disappear.
+  localArt: false,
+  artBase: 'https://images.squarespace-cdn.com/content/v1/616f2871c498bc464cb4170d/',
+
+  // The Square Online store. Free plan address until a paid plan lets shop.gryskll.com point there.
   storeBase: 'https://gryskll.square.site',
 
-  // Central arcade. The hub serves catalog.json, cabinet.js and every game.
-  // While the hub doesn't exist yet, the arcade page falls back to the preview copy in /hub/
-  // (made by scripts/copy-hub-preview.sh). Delete public/hub/ once the hub is live.
+  // Square Payment Links for Push the Project tips (no monthly fee). [create in Square Dashboard]
+  tips: { 10: '[Square payment link $10]', 25: '[Square payment link $25]', 50: '[Square payment link $50]', 150: '[Square payment link $150]', custom: '[Square payment link, custom amount]' },
+
+  // Central arcade. While the hub isn't live, the arcade falls back to the preview copy in /hub/.
   arcadeHub: 'https://arcade.betweenkeys.org',
   arcadeFallback: '/hub/catalog.json',
 
@@ -18,19 +24,31 @@ window.GRYSKLL = {
     gryce: 'https://gryce.gryskll.com',
     patreon: 'https://patreon.com/gryskll',
     bandcamp: 'https://gryskll.bandcamp.com',
-    instagram: 'https://instagram.com/gryskllthecrew',
-    youtube: 'https://youtube.gryskll.com',
-    discord: '[Discord invite link]',
-    thabeggas: 'https://thabeggas.com',
+    bandcampCrewmunity: 'https://gryskll.bandcamp.com/crewmunity',
     betweenkeys: 'https://betweenkeys.org',
     bookingEmail: '[booking email]'
   },
 
+  socials: [
+    ['Bandcamp', 'https://gryskll.bandcamp.com'],
+    ['Patreon', 'https://patreon.com/gryskll'],
+    ['Spotify', 'https://open.spotify.com/artist/7JfIuA90IoBJDoJYjxFqz4'],
+    ['Instagram', 'https://instagram.com/GRYSKLLthecrew/'],
+    ['YouTube', 'https://youtube.com/channel/UCxNcGdHt59aUTElIrbc5a1Q/videos'],
+    ['Facebook', 'https://facebook.com/GRYSKLLthecrew'],
+    ['Threads', 'https://threads.net/@gryskllthecrew'],
+    ['TikTok', 'https://tiktok.com/@gryskllthecrew'],
+    ['X', 'https://x.com/GRYSKLL']
+  ],
+
+  // Same menu as the live site, plus Services.
   nav: [
-    { href: '/music/', label: 'Music' },
-    { href: '/crew/', label: 'Crew' },
+    { href: '/mcp/', label: 'MCP', chip: true },
+    { label: 'Music', items: [['/the-gryskll-saga/', 'The GRYSKLL Saga'], ['/gcu-collabs/', 'GCU Collabs'], ['https://gryskll.bandcamp.com', 'More Music']] },
+    { href: '/arcade/', label: 'Arcade' },
     { href: '/shop/', label: 'Shop' },
+    { label: 'Crewmunity', items: [['https://gryskll.bandcamp.com/crewmunity', 'Bandcamp'], ['/bettermoves/', 'Better Moves'], ['/gryspace/', 'GRYSpace'], ['/gradeskll/', 'GradeSKLL'], ['https://patreon.com/gryskll', 'Patreon']] },
     { href: '/services/', label: 'Services' },
-    { href: '/arcade/', label: 'Arcade' }
+    { href: '/about/', label: 'About' }
   ]
 };

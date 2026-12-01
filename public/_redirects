@@ -1,6 +1,28 @@
-# Old Squarespace addresses to new ones. Paths that stay the same (/shop, /arcade,
-# /gryspace, /gradeskll, /bettermoves, /gryskll-meets-tha-beggas) need no line.
-# Fill this in from the Squarespace page list before DNS moves. Format: old new 301
-# /about /crew/ 301
-# /store /shop/ 301
-# /shop/p/:product /shop/ 301
+# Old addresses to new ones, so links from Instagram, Patreon and press keep working.
+# Format: old new status. Pages whose address didn't change need no line.
+
+# Pages renamed in the mockup
+/music /the-gryskll-saga/ 301
+/music/ /the-gryskll-saga/ 301
+/crew /about/ 301
+/listening-study /mcp/#study 301
+/gryskll-meets-tha-beggas /gcu-collabs/#meets 301
+/a-tension-deficit /the-gryskll-saga/#atd 302
+/the-interlude /the-gryskll-saga/#interlude 302
+/more-music https://gryskll.bandcamp.com 302
+/contact /services/#contact 301
+
+# Squarespace shop pages go to the Square store. Product pages need one line each once
+# Yani has the Square addresses, for example:
+# /shop/p/redskll-hoodie https://gryskll.square.site/product/[redskll-hoodie] 301
+/shop/p/* https://gryskll.square.site 302
+/shop/merch/* /shop/ 302
+/shop/music /the-gryskll-saga/#releases 302
+/cart https://gryskll.square.site 302
+
+# Arcade games: each moves to the arcade hub before Squarespace is cancelled (ARCADE.md).
+# Until then they stay where they are. After the move, for example:
+# /castlemania https://arcade.betweenkeys.org/games/castlemania/ 301
+
+# Still on Squarespace, to rebuild or redirect before launch [decide]:
+# /project2025  /rhhr  /bettermoves extras

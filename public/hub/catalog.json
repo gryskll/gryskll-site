@@ -1,54 +1,298 @@
 {
-  "_readme": "The one list of every game. Each game says which arcades (cabinets) show it. Add a game here once and every site that shows that cabinet picks it up. Order within a cabinet follows 'order' (lowest first), then title. Titles in [brackets] are placeholders for the current GRYSKLL Arcade games, which still need moving here.",
+  "_readme": "The one list of every game. Each game says which arcades (cabinets) show it, in what order. Add a game here once and every site that shows that cabinet picks it up. Today 'url' points at each game's current page on gryskll.com and 'thumb' at its tile on the Squarespace image host; both move into this hub (games/<slug>/ and tiles/) before Squarespace is cancelled. Which games appear in House of Traps is a first guess [confirm with Tha Beggas]. Blurbs in [brackets] need writing.",
   "version": 1,
   "cabinets": {
     "gryskll": {
       "name": "GRYSKLL Arcade",
       "site": "https://gryskll.com/arcade/",
-      "allow": ["gryskll.com", "www.gryskll.com"],
-      "theme": { "bg": "#0d0d0f", "panel": "#16161a", "text": "#ecebe6", "muted": "#a3a1ac", "accent": "#ffb547", "accent2": "#7ee36b" }
+      "allow": [
+        "gryskll.com",
+        "www.gryskll.com"
+      ],
+      "theme": {
+        "bg": "#120F28",
+        "panel": "#1A1638",
+        "text": "#F5E6C8",
+        "muted": "#B9B6CC",
+        "accent": "#F2C14E",
+        "accent2": "#C4161C",
+        "titleFont": "'Press Start 2P', monospace"
+      }
     },
     "house-of-traps": {
       "name": "Tha Beggas House of Traps",
       "site": "https://thabeggas.com/[house-of-traps]",
-      "allow": ["thabeggas.com", "www.thabeggas.com"],
-      "theme": { "bg": "#0b0a08", "panel": "#1a1611", "text": "#f3ead8", "muted": "#b4a68c", "accent": "#e2b33c", "accent2": "#d2452b" }
+      "allow": [
+        "thabeggas.com",
+        "www.thabeggas.com"
+      ],
+      "theme": {
+        "bg": "#0b0a08",
+        "panel": "#1a1611",
+        "text": "#f3ead8",
+        "muted": "#b4a68c",
+        "accent": "#e2b33c",
+        "accent2": "#d2452b",
+        "titleFont": "'Press Start 2P', monospace"
+      }
     }
   },
   "games": [
     {
-      "slug": "begga-kung-fu",
-      "title": "Begga Kung Fu",
-      "blurb": "The story of Tha Beggas, told one chapter at a time.",
-      "by": "Tha Beggas",
-      "url": "games/begga-kung-fu/",
-      "thumb": "",
+      "slug": "acapulco-goals",
+      "title": "Acapulco Goals",
+      "by": "GRYSKLL",
+      "blurb": "Pick a play, take your shot, and learn the business behind the dispensary. 21+.",
+      "url": "https://www.gryskll.com/acapulco-goals",
+      "thumb": "https://images.squarespace-cdn.com/content/v1/616f2871c498bc464cb4170d/0557d522-e542-4a8b-ae2a-4451fa5d5370/Arcade+Tile+-+Acapulco+Goals.png?format=500w",
       "status": "live",
-      "cabinets": { "house-of-traps": { "order": 1, "featured": true }, "gryskll": { "order": 5 } }
+      "cabinets": {
+        "gryskll": {
+          "order": 1,
+          "featured": true
+        }
+      },
+      "new": true,
+      "series": "McCain Chose Palin Games",
+      "age": "21+"
+    },
+    {
+      "slug": "dyor",
+      "title": "DYOR",
+      "by": "GRYSKLL",
+      "blurb": "How research works now that answers come from AI, and how to keep your own view of what is true.",
+      "url": "https://www.gryskll.com/dyor",
+      "thumb": "https://images.squarespace-cdn.com/content/v1/616f2871c498bc464cb4170d/d93c51d7-4918-4d71-b277-3975e4604818/DYOR+-+Arcade+Tile+1200x1200.png?format=500w",
+      "status": "live",
+      "cabinets": {
+        "gryskll": {
+          "order": 2
+        }
+      },
+      "new": true,
+      "series": "McCain Chose Palin Games"
+    },
+    {
+      "slug": "crate-digger",
+      "title": "Crate Digger",
+      "by": "GRYSKLL",
+      "blurb": "Match record sleeves from memory and sort fact from fiction in the liner notes.",
+      "url": "https://www.gryskll.com/crate-digger",
+      "thumb": "https://images.squarespace-cdn.com/content/v1/616f2871c498bc464cb4170d/ebd1971e-4c25-4006-8da7-7d4b518b1b06/Arcade+Tile+-+Crate+Digger.png?format=500w",
+      "status": "live",
+      "cabinets": {
+        "gryskll": {
+          "order": 3
+        },
+        "house-of-traps": {
+          "order": 6
+        }
+      },
+      "series": "McCain Chose Palin Games"
+    },
+    {
+      "slug": "second-look",
+      "title": "Second Look",
+      "by": "GRYSKLL",
+      "blurb": "Train your eye to catch misinformation before it catches you.",
+      "url": "https://www.gryskll.com/second-look",
+      "thumb": "https://images.squarespace-cdn.com/content/v1/616f2871c498bc464cb4170d/430a4e07-957e-4546-88eb-084132c1b296/Arcade+Tile+-+Second+Look.png?format=500w",
+      "status": "live",
+      "cabinets": {
+        "gryskll": {
+          "order": 4
+        }
+      },
+      "series": "McCain Chose Palin Games"
+    },
+    {
+      "slug": "return-to-sender",
+      "title": "Return to Sender",
+      "by": "GRYSKLL",
+      "blurb": "Sort five days of texts, calls and emails. Spot cloned voices, fake alerts and scam links.",
+      "url": "https://www.gryskll.com/return-to-sender",
+      "thumb": "https://images.squarespace-cdn.com/content/v1/616f2871c498bc464cb4170d/6d7fd843-d493-4e83-8fc8-673caa23b972/Arcade+Tile+-+Return+to+Sender.png?format=500w",
+      "status": "live",
+      "cabinets": {
+        "gryskll": {
+          "order": 5
+        }
+      },
+      "series": "McCain Chose Palin Games"
+    },
+    {
+      "slug": "begga-kung-fu-1",
+      "title": "Begga Kung Fu",
+      "by": "Tha Beggas",
+      "blurb": "The story of Tha Beggas, told one chapter at a time. Chapter 1.",
+      "url": "https://www.gryskll.com/begga-kung-fu-1",
+      "thumb": "https://images.squarespace-cdn.com/content/v1/616f2871c498bc464cb4170d/497c2752-1093-4415-86bc-c7522e29c166/begga-kung-fu-square-title-screen-1200x1200.png?format=500w",
+      "status": "live",
+      "cabinets": {
+        "gryskll": {
+          "order": 6
+        },
+        "house-of-traps": {
+          "order": 1,
+          "featured": true
+        }
+      }
+    },
+    {
+      "slug": "begga-kung-fu-2",
+      "title": "Begga Kung Fu 2",
+      "by": "Tha Beggas",
+      "blurb": "Chapter 2 of the Begga Kung Fu story.",
+      "url": "https://www.gryskll.com/begga-kung-fu-2",
+      "thumb": "https://images.squarespace-cdn.com/content/v1/616f2871c498bc464cb4170d/1402e43c-6768-43b9-8a13-25886d007913/BKF2-Arcade-Tile-1200.png?format=500w",
+      "status": "live",
+      "cabinets": {
+        "gryskll": {
+          "order": 7
+        },
+        "house-of-traps": {
+          "order": 2
+        }
+      }
+    },
+    {
+      "slug": "castlemania",
+      "title": "Castlemania",
+      "by": "GRYSKLL",
+      "blurb": "The 40th night. Climb the castle.",
+      "url": "https://www.gryskll.com/castlemania",
+      "thumb": "https://images.squarespace-cdn.com/content/v1/616f2871c498bc464cb4170d/e0fe02a1-3492-42b7-a083-c0da39f08d3c/Arcade+Tile+-+CastleMania.png?format=500w",
+      "status": "live",
+      "cabinets": {
+        "gryskll": {
+          "order": 8
+        },
+        "house-of-traps": {
+          "order": 3
+        }
+      }
+    },
+    {
+      "slug": "dodge-challengers",
+      "title": "Dodge Challengers",
+      "by": "GRYSKLL",
+      "blurb": "Competition never registers. Eyes on the road.",
+      "url": "https://www.gryskll.com/dodge-challengers",
+      "thumb": "https://images.squarespace-cdn.com/content/v1/616f2871c498bc464cb4170d/0caa9df5-7645-4a5f-8ff5-9b46c6290048/Arcade+Tile+-+Dodge+Challengers.png?format=500w",
+      "status": "live",
+      "cabinets": {
+        "gryskll": {
+          "order": 9
+        },
+        "house-of-traps": {
+          "order": 4
+        }
+      }
+    },
+    {
+      "slug": "the-beauty",
+      "title": "The Beauty",
+      "by": "GRYSKLL",
+      "blurb": "Grow the garden.",
+      "url": "https://www.gryskll.com/the-beauty",
+      "thumb": "https://images.squarespace-cdn.com/content/v1/616f2871c498bc464cb4170d/1bef83f9-be48-4d72-bf54-c920fee2ea91/Arcade+Tile+-+The+Beauty.png?format=500w",
+      "status": "live",
+      "cabinets": {
+        "gryskll": {
+          "order": 10
+        }
+      }
+    },
+    {
+      "slug": "the-1520-collection",
+      "title": "The 1520 Collection",
+      "by": "GRYSKLL",
+      "blurb": "[One line about it]",
+      "url": "https://www.gryskll.com/the-1520-collection",
+      "thumb": "https://images.squarespace-cdn.com/content/v1/616f2871c498bc464cb4170d/17ea1ef2-d53b-415b-9d09-eeb2b4927f42/the-1520-collection-arcade-tile.png?format=500w",
+      "status": "live",
+      "cabinets": {
+        "gryskll": {
+          "order": 11
+        }
+      }
+    },
+    {
+      "slug": "root-and-rhyme",
+      "title": "Root & Rhyme",
+      "by": "GRYSKLL",
+      "blurb": "[One line about it]",
+      "url": "https://www.gryskll.com/root-and-rhyme",
+      "thumb": "https://images.squarespace-cdn.com/content/v1/616f2871c498bc464cb4170d/50b49be0-3a99-4633-b02f-386a7b852350/Arcade+Tile+-+Root++Rhyme.png?format=500w",
+      "status": "live",
+      "cabinets": {
+        "gryskll": {
+          "order": 12
+        }
+      }
+    },
+    {
+      "slug": "ones-and-twos",
+      "title": "Ones and Twos",
+      "by": "GRYSKLL",
+      "blurb": "[One line about it]",
+      "url": "https://www.gryskll.com/ones-and-twos",
+      "thumb": "https://images.squarespace-cdn.com/content/v1/616f2871c498bc464cb4170d/53609269-e979-4df4-ad9b-3d1f5450a3df/ones-and-twos-tile.png?format=500w",
+      "status": "live",
+      "cabinets": {
+        "gryskll": {
+          "order": 13
+        },
+        "house-of-traps": {
+          "order": 5
+        }
+      }
+    },
+    {
+      "slug": "stack-or-melt",
+      "title": "Stack or Melt",
+      "by": "GRYSKLL",
+      "blurb": "[One line about it]",
+      "url": "https://www.gryskll.com/stack-or-melt",
+      "thumb": "https://images.squarespace-cdn.com/content/v1/616f2871c498bc464cb4170d/054c1990-c74d-466a-9f3e-215d89203774/Arcade+Tile+-+Stack+or+Melt.png?format=500w",
+      "status": "live",
+      "cabinets": {
+        "gryskll": {
+          "order": 14
+        }
+      }
     },
     {
       "slug": "skull-catch",
       "title": "Skull Catch",
-      "blurb": "Sample game showing how one game shows up in both arcades. Catch the skulls, dodge the traps.",
       "by": "BetweenKeys",
+      "blurb": "Sample game living on the hub itself, to show the pattern every game moves to.",
       "url": "games/skull-catch/",
       "thumb": "",
       "status": "live",
-      "cabinets": { "gryskll": { "order": 1, "featured": true }, "house-of-traps": { "order": 2 } }
+      "cabinets": {
+        "gryskll": {
+          "order": 20
+        },
+        "house-of-traps": {
+          "order": 20
+        }
+      }
     },
     {
       "slug": "gradeskll",
       "title": "GradeSKLL",
-      "blurb": "A self-empowerment game for kids, with a brand new kid cast.",
       "by": "GRYSKLL",
+      "blurb": "A self-empowerment game for kids, with a brand new kid cast.",
       "url": "",
       "thumb": "",
       "status": "coming",
       "kids": true,
-      "cabinets": { "gryskll": { "order": 2 } }
-    },
-    { "slug": "gryskll-game-1", "title": "[GRYSKLL Arcade game 1]", "blurb": "[One line about it]", "by": "GRYSKLL", "url": "", "status": "coming", "cabinets": { "gryskll": { "order": 3 } } },
-    { "slug": "gryskll-game-2", "title": "[GRYSKLL Arcade game 2]", "blurb": "[One line about it]", "by": "GRYSKLL", "url": "", "status": "coming", "cabinets": { "gryskll": { "order": 4 } } },
-    { "slug": "house-of-traps-game-1", "title": "[House of Traps game]", "blurb": "[One line about it]", "by": "Tha Beggas", "url": "", "status": "coming", "cabinets": { "house-of-traps": { "order": 3 } } }
+      "cabinets": {
+        "gryskll": {
+          "order": 21
+        }
+      }
+    }
   ]
 }

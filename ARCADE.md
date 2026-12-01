@@ -32,11 +32,12 @@ Adding a game to both arcades is one entry in `catalog.json`:
 - `arcade-hub/` is the hub as it would be deployed.
 - `public/hub/` is a preview copy (made by `scripts/copy-hub-preview.sh`) so the mockup's Arcade page works before the hub exists.
 - `/hub/demo/house-of-traps.html` shows the same catalog as House of Traps.
-- Skull Catch is a small sample game. Begga Kung Fu has a placeholder page.
+- Skull Catch is a small sample game living on the hub itself, the way every game will.
 
 ## To decide
 
 1. **Where the hub lives.** It serves two brands, so it's suggested at arcade.betweenkeys.org in its own repository (betweenkeys/arcade). It could be arcade.gryskll.com instead, once gryskll.com is on Cloudflare.
-2. **Where the 15 current GRYSKLL Arcade games live today**, so they can move into `games/`.
+2. **Moving the 14 live games** from their Squarespace pages (gryskll.com/castlemania and the rest) into `games/<slug>/` on the hub, with their tiles. The catalog already lists all 14 and links to the current pages until they move.
+5. **Which games show in House of Traps.** The catalog's picks (Begga Kung Fu 1 and 2, Castlemania, Dodge Challengers, Ones and Twos, Crate Digger) are a first guess.
 3. **Scores and favorites across arcades.** Not built. Could come later with a small Supabase table, free plan.
 4. **Whether some games stay on one arcade only.** The catalog already handles that.
