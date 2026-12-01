@@ -1,0 +1,15 @@
+# Any site can read the catalog and the cabinet script. The games are free and public,
+# so there's nothing to protect here, and this lets a Squarespace page use them too.
+/catalog.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+/cabinet.js
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+
+# Games open on their own page. Only the two arcades may frame them, if that's ever wanted.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: frame-ancestors 'self' https://gryskll.com https://www.gryskll.com https://thabeggas.com https://www.thabeggas.com

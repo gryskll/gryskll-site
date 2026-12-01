@@ -1,0 +1,6 @@
+# Old Squarespace addresses to new ones. Paths that stay the same (/shop, /arcade,
+# /gryspace, /gradeskll, /bettermoves, /gryskll-meets-tha-beggas) need no line.
+# Fill this in from the Squarespace page list before DNS moves. Format: old new 301
+# /about /crew/ 301
+# /store /shop/ 301
+# /shop/p/:product /shop/ 301

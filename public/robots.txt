@@ -1,0 +1,4 @@
+# Mockup: keep every crawler out until launch.
+# At launch, swap this for the launch version in SETUP.md (search engines in, AI training crawlers out).
+User-agent: *
+Disallow: /

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arcade · GRYSKLL</title>
+  <meta name="description" content="Free browser games from GRYSKLL and The GCU.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<div id="site-head"></div>
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Free to play</p>
+      <h1>GRYSKLL Arcade</h1>
+      <p class="lede">Browser games from the crew and The GCU. No downloads, no accounts. Some cabinets are shared with Tha Beggas House of Traps, so a new game can land in both arcades at once.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="arcade-shell">
+        <!-- The whole arcade is these two lines. The same two lines go on thabeggas.com with "house-of-traps". -->
+        <div id="arcade" data-arcade="gryskll"></div>
+      </div>
+      <div class="btn-row">
+        <a class="btn ghost" href="/hub/demo/house-of-traps.html">See the same hub as House of Traps</a>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="site-foot"></div>
+<script src="/js/config.js"></script>
+<script src="/js/site.js"></script>
+<script>
+  // Load the cabinet from the shared hub. Until the hub is live, use the preview copy in /hub/.
+  (function () {
+    const C = window.GRYSKLL;
+    function load(src, onerror) { const s = document.createElement('script'); s.src = src; s.onerror = onerror; document.body.append(s); }
+    load(C.arcadeHub + '/cabinet.js', () => {
+      document.getElementById('arcade').dataset.catalog = C.arcadeFallback;
+      load('/hub/cabinet.js');
+    });
+  })();
+</script>
+</body>
+</html>

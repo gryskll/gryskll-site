@@ -1,0 +1,54 @@
+{
+  "_readme": "The one list of every game. Each game says which arcades (cabinets) show it. Add a game here once and every site that shows that cabinet picks it up. Order within a cabinet follows 'order' (lowest first), then title. Titles in [brackets] are placeholders for the current GRYSKLL Arcade games, which still need moving here.",
+  "version": 1,
+  "cabinets": {
+    "gryskll": {
+      "name": "GRYSKLL Arcade",
+      "site": "https://gryskll.com/arcade/",
+      "allow": ["gryskll.com", "www.gryskll.com"],
+      "theme": { "bg": "#0d0d0f", "panel": "#16161a", "text": "#ecebe6", "muted": "#a3a1ac", "accent": "#ffb547", "accent2": "#7ee36b" }
+    },
+    "house-of-traps": {
+      "name": "Tha Beggas House of Traps",
+      "site": "https://thabeggas.com/[house-of-traps]",
+      "allow": ["thabeggas.com", "www.thabeggas.com"],
+      "theme": { "bg": "#0b0a08", "panel": "#1a1611", "text": "#f3ead8", "muted": "#b4a68c", "accent": "#e2b33c", "accent2": "#d2452b" }
+    }
+  },
+  "games": [
+    {
+      "slug": "begga-kung-fu",
+      "title": "Begga Kung Fu",
+      "blurb": "The story of Tha Beggas, told one chapter at a time.",
+      "by": "Tha Beggas",
+      "url": "games/begga-kung-fu/",
+      "thumb": "",
+      "status": "live",
+      "cabinets": { "house-of-traps": { "order": 1, "featured": true }, "gryskll": { "order": 5 } }
+    },
+    {
+      "slug": "skull-catch",
+      "title": "Skull Catch",
+      "blurb": "Sample game showing how one game shows up in both arcades. Catch the skulls, dodge the traps.",
+      "by": "BetweenKeys",
+      "url": "games/skull-catch/",
+      "thumb": "",
+      "status": "live",
+      "cabinets": { "gryskll": { "order": 1, "featured": true }, "house-of-traps": { "order": 2 } }
+    },
+    {
+      "slug": "gradeskll",
+      "title": "GradeSKLL",
+      "blurb": "A self-empowerment game for kids, with a brand new kid cast.",
+      "by": "GRYSKLL",
+      "url": "",
+      "thumb": "",
+      "status": "coming",
+      "kids": true,
+      "cabinets": { "gryskll": { "order": 2 } }
+    },
+    { "slug": "gryskll-game-1", "title": "[GRYSKLL Arcade game 1]", "blurb": "[One line about it]", "by": "GRYSKLL", "url": "", "status": "coming", "cabinets": { "gryskll": { "order": 3 } } },
+    { "slug": "gryskll-game-2", "title": "[GRYSKLL Arcade game 2]", "blurb": "[One line about it]", "by": "GRYSKLL", "url": "", "status": "coming", "cabinets": { "gryskll": { "order": 4 } } },
+    { "slug": "house-of-traps-game-1", "title": "[House of Traps game]", "blurb": "[One line about it]", "by": "Tha Beggas", "url": "", "status": "coming", "cabinets": { "house-of-traps": { "order": 3 } } }
+  ]
+}

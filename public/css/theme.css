@@ -1,0 +1,22 @@
+/* GRYSKLL look. Change colors and fonts here only.
+   Palette follows the gryCE Master Reference: dark charcoal, electric amber, rust red,
+   with GRYSKLL green kept for gryCE and member-facing things. */
+:root {
+  --bg: #0d0d0f;          /* dark charcoal */
+  --panel: #16161a;
+  --panel-2: #1f1f25;
+  --line: #2a2a31;
+  --line-strong: #3a3a44;
+  --text: #ecebe6;        /* bone */
+  --bone: #ecebe6;
+  --muted: #a3a1ac;
+  --amber: #ffb547;       /* electric amber */
+  --rust: #8f1d1d;        /* rust red, matches the wordmark */
+  --rust-bright: #c8402f;
+  --green: #7ee36b;       /* GRYSKLL green, used for gryCE */
+  --bk-gold: #c9a227;     /* BetweenKeys gold for the footer credit [confirm exact hex from the BetweenKeys Master Reference] */
+  --radius: 14px;
+  --radius-lg: 22px;
+  --font-display: 'Archivo Black', Impact, sans-serif;
+  --font-body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}

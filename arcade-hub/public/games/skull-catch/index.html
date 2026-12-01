@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Skull Catch · Arcade</title>
+  <meta name="robots" content="noindex">
+  <style>
+    :root { --bg:#0d0d0f; --panel:#16161a; --text:#ecebe6; --muted:#a3a1ac; --accent:#ffb547; --accent2:#7ee36b; }
+    html, body { margin:0; height:100%; background: var(--bg); color: var(--text); font: 15px/1.4 Inter, system-ui, sans-serif; }
+    body { display:flex; flex-direction:column; }
+    #arcade-bar { display:flex; justify-content:space-between; align-items:center; padding: 12px 16px; background: var(--panel); }
+    #arcade-bar a { color: var(--text); text-decoration:none; font-weight:600; }
+    #arcade-bar a:hover { color: var(--accent); }
+    .hud { display:flex; gap:18px; font-weight:700; color: var(--accent); }
+    canvas { flex:1; width:100%; display:block; touch-action:none; }
+    .overlay { position:fixed; inset:0; display:grid; place-items:center; background:#000b; text-align:center; padding: 24px; }
+    .overlay[hidden] { display:none; }
+    .overlay h1 { font: 400 40px/1 'Archivo Black', Impact, sans-serif; margin: 0 0 10px; }
+    .overlay button { margin-top: 16px; padding: 14px 26px; border-radius:999px; border:0; background: var(--accent); color:#111; font: 700 16px Inter, sans-serif; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <div id="arcade-bar"><span class="hud"><span id="score">0</span><span id="lives">♥♥♥</span></span></div>
+  <canvas id="c"></canvas>
+  <div class="overlay" id="ov">
+    <div>
+      <h1>Skull Catch</h1>
+      <p>Slide to catch the skulls. Miss three and it's over. Red ones are traps.</p>
+      <p style="color:var(--muted);font-size:13px">Sample game for the shared arcade hub.</p>
+      <button id="go">Play</button>
+    </div>
+  </div>
+<script src="../frame.js"></script>
+<script>
+// A small sample game. It only exists to show the hub pattern: one game, one page,
+// shown in both arcades, themed by whichever arcade sent the player.
+(() => {
+  const cv = document.getElementById('c'), x = cv.getContext('2d');
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  let W, H, px, items, score, lives, t0, running = false, spawnT = 0;
+  function size() { W = cv.width = cv.clientWidth * devicePixelRatio; H = cv.height = cv.clientHeight * devicePixelRatio; }
+  addEventListener('resize', size); size();
+  function reset() { px = W / 2; items = []; score = 0; lives = 3; spawnT = 0; hud(); }
+  function hud() { document.getElementById('score').textContent = score; document.getElementById('lives').textContent = '♥'.repeat(lives); }
+  function move(e) { const r = cv.getBoundingClientRect(); px = ((e.touches ? e.touches[0].clientX : e.clientX) - r.left) * devicePixelRatio; }
+  cv.addEventListener('pointermove', move); cv.addEventListener('touchmove', e => { move(e); e.preventDefault(); }, { passive: false });
+  function skull(cx, cy, s, col) {
+    x.fillStyle = col; x.beginPath(); x.arc(cx, cy, s, Math.PI, 0); x.lineTo(cx + s * .7, cy + s * .9); x.lineTo(cx - s * .7, cy + s * .9); x.closePath(); x.fill();
+    x.fillStyle = css('--bg'); x.beginPath(); x.arc(cx - s * .38, cy, s * .22, 0, 7); x.arc(cx + s * .38, cy, s * .22, 0, 7); x.fill();
+  }
+  function frame(t) {
+    if (!running) return;
+    const dt = Math.min(50, t - (t0 || t)); t0 = t;
+    spawnT -= dt;
+    if (spawnT <= 0) { items.push({ x: Math.random() * W * .9 + W * .05, y: -30, v: (2 + score / 15) * devicePixelRatio, bad: Math.random() < .22 }); spawnT = Math.max(280, 900 - score * 12); }
+    x.fillStyle = css('--bg'); x.fillRect(0, 0, W, H);
+    const pw = 110 * devicePixelRatio, py = H - 40 * devicePixelRatio;
+    x.fillStyle = css('--accent'); x.fillRect(px - pw / 2, py, pw, 12 * devicePixelRatio);
+    const s = 18 * devicePixelRatio;
+    items = items.filter(it => {
+      it.y += it.v * dt / 16;
+      skull(it.x, it.y, s, it.bad ? '#d2452b' : css('--text'));
+      if (it.y > py - s && it.y < py + 10 && Math.abs(it.x - px) < pw / 2 + s * .5) {
+        if (it.bad) lives--; else score++;
+        hud(); return false;
+      }
+      if (it.y > H + s) { if (!it.bad) { lives--; hud(); } return false; }
+      return true;
+    });
+    if (lives <= 0) { running = false; const ov = document.getElementById('ov'); ov.querySelector('h1').textContent = 'Score: ' + score; ov.querySelector('button').textContent = 'Play again'; ov.hidden = false; return; }
+    requestAnimationFrame(frame);
+  }
+  document.getElementById('go').onclick = () => { document.getElementById('ov').hidden = true; size(); reset(); running = true; t0 = 0; requestAnimationFrame(frame); };
+})();
+</script>
+</body>
+</html>
