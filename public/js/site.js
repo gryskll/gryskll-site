@@ -8,12 +8,24 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const el = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
 
-  window.artUrl = (path, w) => C.localArt
-    ? '/img/art/' + decodeURIComponent(path.split('/').pop()).replace(/\+/g, '-')
-    : C.artBase + path + (w ? '?format=' + w + 'w' : '');
+  // Artwork: the site's own copy in /img/art/<name>.webp comes first. Until every piece has
+  // been copied in, anything missing falls back to the Squarespace image host.
+  const artSlug = path => decodeURIComponent(path.split('/').pop().replace(/\+/g, ' ')).replace(/\.[a-z0-9]+$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const localArt = path => '/img/art/' + artSlug(path) + '.webp';
+  const remoteArt = (path, w) => C.artBase + path + (w ? '?format=' + w + 'w' : '');
+  window.artUrl = (path, w) => (C.localArt ? localArt(path) : remoteArt(path, w));
+  window.setArt = (img, path, w) => {
+    img.src = localArt(path);
+    if (!C.localArt) img.onerror = () => { img.onerror = null; img.src = remoteArt(path, w); };
+  };
   function fillArt(root) {
-    (root || document).querySelectorAll('img[data-art]').forEach(i => { i.src = window.artUrl(i.dataset.art, i.dataset.w || 750); });
-    (root || document).querySelectorAll('[data-sky]').forEach(s => s.style.setProperty('--sky-art', `url("${window.artUrl(s.dataset.sky, 2500)}")`));
+    (root || document).querySelectorAll('img[data-art]').forEach(i => window.setArt(i, i.dataset.art, i.dataset.w || 750));
+    (root || document).querySelectorAll('[data-sky]').forEach(s => {
+      const probe = new Image();
+      probe.onload = () => s.style.setProperty('--sky-art', `url("${probe.src}")`);
+      probe.onerror = () => { if (!C.localArt) s.style.setProperty('--sky-art', `url("${remoteArt(s.dataset.sky, 2500)}")`); };
+      probe.src = localArt(s.dataset.sky);
+    });
   }
   window.fillArt = fillArt;
 

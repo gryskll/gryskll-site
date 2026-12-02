@@ -4,9 +4,9 @@ window.GRYSKLL = {
   version: '0.2.0-mockup',
   mockup: true, // shows the mint "mockup" banner on every page. Set to false at launch.
 
-  // Artwork. Today it's still served from Squarespace. Run scripts/pull-art.sh once to copy
-  // every piece into public/img/art/, then set localArt to true. Do this before Squarespace
-  // is cancelled, or the covers disappear.
+  // Artwork. Each piece loads from public/img/art/ when the site has its own copy, and falls
+  // back to Squarespace's image host when it doesn't yet. Once every piece is copied in
+  // (scripts/pull-art.sh, or by hand), set localArt to true to stop using Squarespace at all.
   localArt: false,
   artBase: 'https://images.squarespace-cdn.com/content/v1/616f2871c498bc464cb4170d/',
 

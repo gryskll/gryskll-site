@@ -14,7 +14,7 @@
     const a = mk('article', 'product'); a.dataset.collection = item.collection;
     const pic = mk('div', 'pic');
     const img = mk('img'); img.alt = ''; img.loading = 'lazy';
-    if (item.art) img.src = window.artUrl(item.art, 600); else { img.src = '/img/redskll.png'; img.className = 'mark'; }
+    if (item.art) window.setArt(img, item.art, 600); else { img.src = '/img/redskll.png'; img.className = 'mark'; }
     pic.append(img, mk('span', 'pill' + (item.status === 'limited' ? ' limited' : ''), LABEL[item.status] || ''));
     const body = mk('div', 'body');
     body.append(mk('h3', null, item.name));

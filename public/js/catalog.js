@@ -9,7 +9,7 @@
     const a = document.createElement('a');
     a.href = window.storeLink(r.link);
     const img = document.createElement('img');
-    img.src = window.artUrl(r.art, 500);
+    window.setArt(img, r.art, 500);
     img.alt = r.title;
     img.loading = 'lazy';
     const t = document.createElement('span');
