@@ -249,3 +249,43 @@ h3 { font-size: clamp(20px, 2vw, 26px); }
 .page-hero.red .lede { color: #f3dede; }
 .arcade-banner { max-width: 900px; margin: 0 auto 30px; }
 .arcade-shell { background: var(--night); border: 3px solid #2b2752; box-shadow: 0 0 0 6px #0a0918; padding: 28px; }
+
+/* Pages carried over from the live site (tools/build_pages.py). Content is the live page's;
+   these rules lay it out in the site's look. */
+.lv-stack > * + * { margin-top: 22px; }
+.lv-text { max-width: 760px; font-size: 18px; line-height: 1.7; overflow-wrap: anywhere; }
+.lv-text h1 { font-size: clamp(36px, 5vw, 56px); }
+.lv-text h2 { font-size: clamp(26px, 3.4vw, 38px); margin-top: 8px; }
+.lv-text h3 { font-size: clamp(20px, 2.2vw, 26px); }
+.lv-text h4 { font: 700 15px/1.3 var(--font-head); letter-spacing: .12em; text-transform: uppercase; color: var(--mint); margin: 0 0 12px; }
+.lv-text a { color: var(--mint); text-underline-offset: 3px; }
+.lv-text blockquote { margin: 0; padding-left: 20px; border-left: 4px solid var(--red-live); }
+.lv-text ul, .lv-text ol { padding-left: 22px; }
+.lv-btn { margin: 0; }
+.lv-btn + .lv-btn { margin-top: 12px; }
+.lv-img { margin: 0; }
+.lv-img img { width: 100%; height: auto; }
+.lv-img figcaption { margin-top: 10px; font-size: 15px; color: var(--muted); display: grid; gap: 6px; justify-items: start; }
+.lv-img figcaption strong { color: var(--white); font-size: 17px; }
+.lv-hr { border: 0; border-top: 1px solid var(--line); margin: 8px 0; }
+.lv-split { display: grid; gap: 28px; align-items: start; }
+.lv-split .lv-body > * + * { margin-top: 18px; }
+@media (min-width: 820px) { .lv-split { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 44px; } }
+.lv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 22px; }
+.lv-full .lv-code + .lv-code { margin-top: 28px; }
+.lv-code { max-width: 100%; overflow-x: auto; }
+.lv-audio { margin: 0; }
+.lv-audio figcaption { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+.lv-audio audio { width: 100%; }
+.lv-form { max-width: 620px; display: grid; gap: 16px; }
+.lv-form label { display: block; font-weight: 600; margin-bottom: 6px; }
+.lv-radios { display: grid; gap: 8px; }
+.lv-radios label { font-weight: 400; display: flex; gap: 10px; align-items: center; }
+.lv-radios input { width: auto; }
+.lv-form .form-note { color: var(--muted); margin: 0 0 6px; }
+.lv-eps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 24px; }
+.lv-ep { text-decoration: none; display: grid; gap: 8px; }
+.lv-ep img { aspect-ratio: 1; object-fit: cover; width: 100%; }
+.lv-ep strong { font: 600 17px/1.3 var(--font-head); }
+.lv-date { font: 400 14px var(--font-mono); color: var(--muted); }
+.band.black { background: var(--black); }
