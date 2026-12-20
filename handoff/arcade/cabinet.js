@@ -3,7 +3,7 @@
  * Put these two lines on a page (GRYSKLL site, Tha Beggas site, even a Squarespace code block):
  *
  *   <div data-arcade="gryskll"></div>
- *   <script src="https://arcade.betweenkeys.org/cabinet.js" defer></script>
+ *   <script src="https://arcade.gryskll.com/cabinet.js" defer></script>
  *
  * Change "gryskll" to "house-of-traps" for Tha Beggas. The script reads catalog.json from
  * the same folder it was loaded from, keeps only the games for that cabinet, and draws them.

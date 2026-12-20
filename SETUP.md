@@ -17,10 +17,9 @@ Follows the BetweenKeys Web and App Development Master Reference. gryskll-site i
 
 The custom domain waits for DNS-MIGRATION.md step 10.
 
-## The arcade hub (once the plan in ARCADE.md is approved)
+## The arcade
 
-8. Move `arcade-hub/` into its own repository, give both GitHub apps access, and import it as a Worker named `arcade-hub` the same way.
-9. Add its custom domain, set `arcadeHub` in `public/js/config.js`, then delete `public/hub/` and `scripts/copy-hub-preview.sh`.
+The arcade is its own project at arcade.gryskll.com (gryskll/gryskll-arcade). See ARCADE.md and handoff/arcade/README.md.
 
 ## Launch robots.txt
 

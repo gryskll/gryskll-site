@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GRYSKLL Decks · More than music. It's a movement.</title>
+  <meta name="description" content="GRYSKLL on deck. More of the catalog coming to the stack. Drop the needle, pop in a tape, or just press play. The first song is on us.">
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="GRYSKLL Decks">
+  <meta property="og:description" content="GRYSKLL on deck. More of the catalog coming to the stack. Drop the needle, pop in a tape, or just press play. The first song is on us.">
+  <meta property="og:image" content="/img/og.png">
+  <link rel="icon" href="/img/favicon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700&family=Archivo+Black&family=Courier+Prime:wght@400;700&family=Inter:wght@400;600;700&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/kit/gryskll.css">
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<div id="site-head"></div>
+<script src="/kit/gryskll-chrome.js" data-mockup="true" data-version="0.3.0-mockup"></script>
+<main class="decks-page">
+<div class="wrap" style="padding-top:32px;padding-bottom:48px">
+<!-- From wgry-decks docs/squarespace-decks-page.html, the live gryskll.com/decks page. Keep the two in step. -->
+<style>
+/* Skins: the page wears the skin the listener picked in the player (Eject, Skin).
+   RedSKLL marble until the player says otherwise. */
+#wgry-page{--sk:#8F0707;--sk-ink:#fff;--sk-edge:#5f1010;--sk-img:url(https://decks.gryskll.com/img/skin-redskll.jpg);--sk-shade:linear-gradient(rgba(58,3,3,.35),rgba(13,13,15,.75));--sk-hi:#C2E9FF;--sk-lede:#f3dede;--sk-hero-ink:#fff;--sk-btn:linear-gradient(transparent,transparent);--sk-ring:#C2E9FF}
+#wgry-page[data-skin=grydient]{--sk:#5B5E63;--sk-edge:#3a3c40;--sk-img:url(https://decks.gryskll.com/img/skin-grydient.jpg);--sk-shade:linear-gradient(rgba(20,21,24,.3),rgba(13,13,15,.75));--sk-lede:#e4e6ea;--sk-ring:#b9bcc2}
+#wgry-page[data-skin=atd]{--sk:#000;--sk-edge:#fff;--sk-img:url(https://decks.gryskll.com/img/skin-atd.jpg);--sk-shade:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.86));--sk-lede:#f1f1f1;--sk-btn:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6));--sk-ring:#fff}
+#wgry-page[data-skin=atdwhite]{--sk:#fff;--sk-ink:#000;--sk-edge:#000;--sk-img:url(https://decks.gryskll.com/img/skin-atd-white.jpg);--sk-shade:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.88));--sk-hi:#000;--sk-lede:#111;--sk-hero-ink:#000;--sk-btn:linear-gradient(rgba(255,255,255,.72),rgba(255,255,255,.72));--sk-ring:#fff}
+#wgry-page{background:#0d0d0f;color:#ecebe6;font:16px/1.5 Inter,system-ui,sans-serif;border-radius:18px;overflow:hidden}
+#wgry-page *{box-sizing:border-box}
+#wgry-page,#wgry-page *{letter-spacing:normal;text-transform:none}
+#wgry-page .eyebrow{letter-spacing:.16em;text-transform:uppercase}
+#wgry-page .hero{background:var(--sk-shade),var(--sk) var(--sk-img) center/320px;padding:40px 22px 34px;text-align:center;color:var(--sk-hero-ink);border-bottom:2px solid var(--sk-edge)}
+#wgry-page .badge{width:104px;height:104px;border-radius:50%;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#wgry-page h1{font:clamp(40px,8vw,72px)/1 'Archivo Black',sans-serif;margin:16px 0 10px;color:var(--sk-hero-ink);letter-spacing:0}
+#wgry-page h1 b{color:var(--sk-hi);font-weight:400}
+#wgry-page h2{font:clamp(24px,4vw,32px)/1.1 'Archivo Black',sans-serif;margin:0 0 8px;color:#ecebe6}
+#wgry-page p{margin:0}
+#wgry-page .lede{color:var(--sk-lede);margin:0 auto 22px;max-width:540px}
+#wgry-page .btns{display:grid;gap:10px;max-width:660px;margin:0 auto}
+@media (min-width:640px){#wgry-page .btns{grid-template-columns:1fr 1fr}}
+#wgry-page button,#wgry-page a.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 18px;border-radius:14px;font:700 16px Inter,sans-serif;cursor:pointer;text-decoration:none;width:100%}
+#wgry-page .white{background:#fff;color:#0d0d0f;border:1.5px solid var(--sk-edge)}
+#wgry-page .ghost{background:transparent;color:var(--sk-hero-ink);border:1.5px solid var(--sk-hero-ink)}
+#wgry-page .red{background:var(--sk-btn),var(--sk) var(--sk-img) center/256px;color:var(--sk-ink);border:1.5px solid var(--sk-edge);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#wgry-page[data-skin=atdwhite] .red{text-shadow:0 0 3px #fff,0 0 6px #fff}
+#wgry-page .mint{background:transparent;color:#C2E9FF;border:1.5px solid #C2E9FF}
+#wgry-page .sec{padding:34px 22px;border-top:1px solid #1e1e24;max-width:1100px;margin:0 auto}
+#wgry-page .eyebrow{font:700 11px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C2E9FF;margin-bottom:8px}
+#wgry-page .muted{color:#9a98a3}
+#wgry-page .player{border-radius:18px;overflow:hidden;border:3px solid var(--sk-ring);margin-top:16px;max-width:520px}
+#wgry-page .player iframe{width:100%;height:1100px;border:0;display:block}
+#wgry-page .covers{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:18px}
+@media (min-width:800px){#wgry-page .covers{grid-template-columns:repeat(4,1fr)}}
+#wgry-page .rel{background:none;border:0;padding:0;text-align:left;color:inherit;display:block;min-height:0;font:inherit;cursor:pointer}
+#wgry-page .rel img{width:100%;aspect-ratio:1;border-radius:12px;display:block;border:1px solid #2a2a31}
+#wgry-page .rel strong{display:block;margin:8px 0 2px;font-size:15px}
+#wgry-page .rel em{display:inline-block;font:700 11px Inter,sans-serif;font-style:normal;background:#C2E9FF;color:#0d0d0f;border-radius:999px;padding:3px 9px;margin-top:6px}
+#wgry-page .prem{background:var(--sk-shade),var(--sk) var(--sk-img) center/320px;color:var(--sk-hero-ink);border:1.5px solid var(--sk-edge);border-radius:18px;padding:24px;display:flex;gap:18px;align-items:center}
+#wgry-page .prem h2,#wgry-page .prem .eyebrow{color:var(--sk-hero-ink)}
+#wgry-page .prem p{color:var(--sk-lede);margin-top:6px}
+#wgry-page .prem img{width:72px;flex:none}
+#wgry-page .end{text-align:center}
+/* Phones: the player runs edge to edge in the page, so it gets every pixel Squarespace allows. */
+@container (max-width:639px){
+  #wgry-page .playcol .sec{padding-left:0;padding-right:0}
+  #wgry-page .playcol .sec>.eyebrow,#wgry-page .playcol .sec>h2,#wgry-page .playcol .sec>p{padding:0 22px}
+  #wgry-page .player{border-radius:14px;margin-left:6px;margin-right:6px}
+}
+/* When the page itself is wide enough (Squarespace's content area, not the window): the compact
+   player in its own column beside Take it with you and the albums. Premiere and shop run full width below. */
+#wgry-page{container-type:inline-size}
+@container (min-width:640px){
+  #wgry-page .cols{display:grid;grid-template-columns:minmax(340px,380px) 1fr;align-items:start}
+  #wgry-page .playcol .sec{border-top:0;padding:24px 0 24px 18px}
+  #wgry-page .playcol .player{max-width:none}
+  #wgry-page .infocol .sec{padding:24px 18px}
+  #wgry-page .infocol .sec:first-child{border-top:0}
+  #wgry-page .infocol .covers{grid-template-columns:repeat(2,1fr)}
+}
+#wgry-page .end .btns{margin-top:16px}
+</style>
+<div id="wgry-page">
+<script>try{var s=localStorage.getItem("gryskllDecksSkin");if(/^(redskll|grydient|atd|atdwhite)$/.test(s))document.currentScript.parentNode.setAttribute("data-skin",s)}catch(e){}</script>
+  <div class="hero">
+    <img class="badge" src="https://decks.gryskll.com/img/decks-logo.png" alt="">
+    <h1>GRYSKLL <b>Decks</b></h1>
+    <p class="lede">GRYSKLL on deck. More of the catalog coming to the stack. Drop the needle, pop in a tape, or just press play. The first song is on us.</p>
+    <div class="btns">
+      <button class="white" type="button" data-wgry="player"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>Play below</button>
+      <button class="ghost" type="button" data-wgry="window">Keep listening while you browse</button>
+    </div>
+  </div>
+
+  <div class="cols">
+  <div class="playcol">
+  <div class="sec" id="wgry-listen-here">
+    <div class="eyebrow">Listen here</div>
+    <h2>Pick a deck</h2>
+    <p class="muted">First time here? The player walks you through it: pick a deck and a skin, then press play. Swap either one anytime with Eject. Pick the Credits deck to see who made the song that's playing.</p>
+    <div class="player"><iframe src="https://decks.gryskll.com/?embed" title="GRYSKLL Decks" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share; clipboard-write"></iframe></div>
+  </div>
+  </div>
+  <div class="infocol">
+
+  <div class="sec">
+    <div class="eyebrow">Browse and keep playing</div>
+    <h2>Take it with you</h2>
+    <p class="muted">Tap Keep listening while you browse and GRYSKLL Decks moves to its own small window. The music keeps going while you look around the site. The Listen button in the corner of every page brings it back.</p>
+  </div>
+
+  <div class="sec">
+    <div class="eyebrow">Out now on GRYSKLL Decks</div>
+    <h2>Start in Story Mode</h2>
+    <p class="muted">Hear each album and EP the way it was made, front to back. The songs are right there after.</p>
+    <div class="covers">
+      <button class="rel" type="button" data-wgry="window"><img src="https://decks.gryskll.com/img/covers/atd.jpg" alt=""><strong>A Tension Deficit (Redux)</strong><em>8 songs</em></button>
+      <button class="rel" type="button" data-wgry="window"><img src="https://decks.gryskll.com/img/covers/interlude.jpg" alt=""><strong>The Interlude</strong><em>Story Mode · EP</em></button>
+      <button class="rel" type="button" data-wgry="window"><img src="https://decks.gryskll.com/img/covers/instrulude.jpg" alt=""><strong>The Instrulude</strong><em>Story Mode · EP</em></button>
+      <button class="rel" type="button" data-wgry="window"><img src="https://decks.gryskll.com/img/covers/wgry.jpg" alt=""><strong>WGRY Mixtape</strong><em>32 min mix</em></button>
+    </div>
+  </div>
+
+  </div>
+  </div>
+  <div class="sec">
+    <div class="prem">
+      <img data-wgry-skull src="https://decks.gryskll.com/img/skull-marble.png" alt="">
+      <div><div class="eyebrow">New album</div><h2 style="margin:0">McCain Chose Palin</h2>
+      <p>The next GRYSKLL album streams here when it drops.</p></div>
+    </div>
+  </div>
+
+  <div class="sec end">
+    <h2>Own the music</h2>
+    <p class="muted">Every song in the player links to it in the shop.</p>
+    <div class="btns">
+      <a class="btn red" href="/shop/music">Buy in the shop</a>
+      <a class="btn mint" href="https://decks.gryskll.com/" target="_blank" rel="noopener">Add GRYSKLL Decks to your home screen</a>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var page = document.getElementById('wgry-page');
+  var frame = page.querySelector('iframe');
+  function openWindow() {
+    var w = window.open('', 'wgryDecks', 'popup,width=440,height=300');
+    if (!w) { location.href = 'https://decks.gryskll.com/'; return; }
+    try { if (w.location.href === 'about:blank') w.location.href = 'https://decks.gryskll.com/?mini'; } catch (e) {}
+    w.focus();
+  }
+  page.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-wgry]');
+    if (!b) return;
+    if (b.getAttribute('data-wgry') === 'window') openWindow();
+    else document.getElementById('wgry-listen-here').scrollIntoView({ behavior: 'smooth' });
+  });
+  // Side by side (page 640px or wider): ask the player for its compact view, with no long song list.
+  function tellPlayer() {
+    try { frame.contentWindow.postMessage({ wgryDecksCompact: page.clientWidth >= 640 }, 'https://decks.gryskll.com'); } catch (e) {}
+  }
+  frame.addEventListener('load', function () { tellPlayer(); setTimeout(tellPlayer, 1500); });
+  if (window.ResizeObserver) new ResizeObserver(tellPlayer).observe(page);
+  // The player says which skin is on, so the page around it matches, and the
+  // next visit draws in that skin from the start.
+  var SKULLS = { redskll: 'skull-marble', grydient: 'skull-grydient', atd: 'skull-atd', atdwhite: 'skull-atd' };
+  function wear(skin) {
+    if (!SKULLS[skin]) return;
+    page.setAttribute('data-skin', skin);
+    var img = page.querySelector('[data-wgry-skull]');
+    if (img) img.src = 'https://decks.gryskll.com/img/' + SKULLS[skin] + '.png';
+    try { localStorage.setItem('gryskllDecksSkin', skin); } catch (e) {}
+  }
+  wear(page.getAttribute('data-skin') || 'redskll');
+  // The player says how tall it is, so it fits with no scroll bar inside.
+  addEventListener('message', function (e) {
+    if (e.origin !== 'https://decks.gryskll.com') return;
+    if (e.data && typeof e.data.wgryDecksSkin === 'string') wear(e.data.wgryDecksSkin);
+    if (e.data && e.data.wgryDecks && e.data.wgryDecks.skin) wear(e.data.wgryDecks.skin);
+    var h = e.data && e.data.wgryDecksHeight;
+    if (typeof h === 'number' && h > 200 && h < 20000) frame.style.height = h + 'px';
+  });
+})();
+</script>
+
+</div>
+</main>
+<div id="site-foot"></div>
+<script src="/js/config.js"></script>
+<script src="/js/site.js"></script>
+</body>
+</html>

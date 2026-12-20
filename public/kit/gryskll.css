@@ -1,0 +1,101 @@
+/* GRYSKLL kit v1.0.0: the look shared by gryskll.com and arcade.gryskll.com.
+   The site owns this file (gryskll/gryskll-site, public/kit/). The arcade keeps a copy in its own
+   public/kit/ and replaces it whenever the version number above changes.
+
+   Everything here is prefixed gk- (classes) or --gk- (colors, fonts, sizes), so it can't clash
+   with a game's own styles. Fonts: load them with the line in kit/fonts.html. */
+
+:root {
+  --gk-red: #8F0707;        /* McCain Chose Palin red. Primary. */
+  --gk-red-deep: #6E0505;
+  --gk-red-live: #C4161C;   /* the MCP chip in the nav, as on the live site */
+  --gk-mint: #C2E9FF;       /* Frosted Mint */
+  --gk-white: #FFFFFF;
+  --gk-black: #000000;      /* header, footer */
+  --gk-navy: #0B0A1A;
+  --gk-ink: #141225;
+  --gk-cream: #F3F1EA;
+  --gk-muted: #B9B6CC;
+  --gk-line: #1D1D1D;
+  --gk-bk-gold: #C9A227;    /* BetweenKeys gold in the footer credit */
+
+  --gk-font-head: 'Space Grotesk', system-ui, sans-serif;
+  --gk-font-body: 'Space Grotesk', system-ui, sans-serif;
+  --gk-font-mono: 'Courier Prime', 'Courier New', Courier, monospace;
+  --gk-font-wide: 'Archivo', 'Space Grotesk', sans-serif;
+  --gk-font-pixel: 'Press Start 2P', monospace;
+
+  --gk-head-h: 70px;        /* header height, reserved before the header draws */
+  --gk-wrap: 1180px;        /* widest content */
+  --gk-pad: 24px;           /* page side padding */
+}
+
+/* The header's space is held from the first paint, so nothing jumps when it draws. */
+#site-head { display: block; min-height: var(--gk-head-h); background: var(--gk-black); }
+
+.gk-wrap { width: 100%; max-width: var(--gk-wrap); margin: 0 auto; padding: 0 var(--gk-pad); box-sizing: border-box; }
+
+/* Buttons: square, caps, tracked */
+.gk-btn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 0 26px; font: 600 15px/1 var(--gk-font-head); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; border: 2px solid currentColor; background: transparent; color: var(--gk-white); cursor: pointer; transition: background .15s, color .15s; }
+.gk-btn:hover { background: var(--gk-white); color: var(--gk-ink); border-color: var(--gk-white); }
+.gk-btn.gk-solid { background: var(--gk-white); border-color: var(--gk-white); color: var(--gk-red-deep); }
+.gk-btn.gk-solid:hover { background: var(--gk-mint); border-color: var(--gk-mint); }
+.gk-btn.gk-small { min-height: 40px; padding: 0 18px; font-size: 13px; }
+
+/* Mockup banner (site only, while it's a preview) */
+.gk-mock { background: var(--gk-mint); color: var(--gk-ink); text-align: center; font: 600 13px/1.4 var(--gk-font-head); padding: 7px 16px; }
+
+/* Header: black bar, skull, red MCP chip */
+.gk-head { position: sticky; top: 0; z-index: 1000; background: var(--gk-black); box-shadow: 0 2px 10px rgba(0,0,0,.45); font-family: var(--gk-font-head); }
+.gk-head .gk-wrap { display: flex; align-items: center; gap: 18px; height: var(--gk-head-h); }
+.gk-logo img { display: block; height: 46px; width: auto; }
+.gk-nav { display: flex; align-items: center; gap: 4px; flex: 1; }
+.gk-nav > a, .gk-nav summary { color: var(--gk-white); text-decoration: none; font: 500 15px/1 var(--gk-font-head); padding: 10px; cursor: pointer; list-style: none; }
+.gk-nav summary::-webkit-details-marker { display: none; }
+.gk-nav > a:hover, .gk-nav summary:hover, .gk-nav [aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+.gk-nav .gk-chip { background: var(--gk-red-live); font-weight: 700; padding: 10px 8px; }
+.gk-nav .gk-chip:hover { text-decoration: none; background: var(--gk-red); }
+.gk-nav details { position: relative; }
+.gk-nav details > div { position: absolute; top: 100%; left: 0; background: var(--gk-black); border: 1px solid #222; min-width: 200px; padding: 8px 0; }
+.gk-nav details a { display: block; padding: 10px 16px; color: var(--gk-white); text-decoration: none; font: 500 15px var(--gk-font-head); }
+.gk-nav details a:hover { background: #151515; }
+.gk-right { display: flex; gap: 10px; align-items: center; margin-left: auto; }
+.gk-menu { display: none; background: none; border: 1px solid #fff6; color: var(--gk-white); padding: 10px 14px; font: 600 13px var(--gk-font-head); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+@media (max-width: 920px) {
+  .gk-menu { display: block; }
+  .gk-nav { display: none; position: absolute; top: var(--gk-head-h); left: 0; right: 0; background: var(--gk-black); flex-direction: column; align-items: stretch; padding: 8px 24px 20px; border-top: 1px solid #222; }
+  .gk-nav.gk-open { display: flex; }
+  .gk-nav > a, .gk-nav summary { padding: 14px 4px; font-size: 17px; }
+  .gk-nav .gk-chip { align-self: flex-start; padding: 10px 12px; }
+  .gk-nav details > div { position: static; border: 0; padding: 0 0 6px 14px; }
+}
+
+/* Join the Crewmunity band, above the footer */
+.gk-join { background: var(--gk-black); color: var(--gk-white); border-top: 1px solid var(--gk-line); padding: clamp(40px, 5vw, 64px) 0; font-family: var(--gk-font-body); }
+.gk-join .gk-wrap { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+.gk-join h2 { font: 700 clamp(24px, 3vw, 32px)/1.1 var(--gk-font-head); letter-spacing: -0.02em; margin: 0 0 6px; }
+.gk-join p { margin: 0; color: var(--gk-muted); }
+.gk-row { display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* Footer */
+.gk-foot { background: var(--gk-black); color: var(--gk-white); border-top: 1px solid var(--gk-line); padding: 44px 0 30px; font-family: var(--gk-font-body); }
+.gk-foot-top { display: flex; flex-wrap: wrap; gap: 30px; justify-content: space-between; align-items: center; }
+.gk-foot-top img { display: block; height: 74px; width: auto; }
+.gk-socials { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.gk-socials a { color: var(--gk-white); text-decoration: none; font: 500 15px var(--gk-font-head); }
+.gk-socials a:hover { color: var(--gk-mint); }
+.gk-foot-base { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--gk-line); font-size: 13px; color: #8d8aa0; }
+.gk-bk { color: var(--gk-white); text-decoration: none; }
+.gk-bk b { color: var(--gk-bk-gold); font-weight: 700; }
+
+/* Listen on GRYSKLL Decks: the button in the corner of every page, from the live site's
+   Code Injection (wgry-decks docs/squarespace-listen-button.html). It wears the listener's skin. */
+#wgry-listen{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:9999;display:flex;align-items:center;gap:8px;padding:6px 16px 6px 6px;border-radius:999px;border:1.5px solid #8F0707;background:#8F0707;color:#fff;font:700 15px/1 Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer}
+#wgry-listen img{width:38px;height:38px;border-radius:50%}
+#wgry-listen[data-skin=redskll]{background:#8F0707 url(https://decks.gryskll.com/img/skin-redskll.jpg) center/200px;border-color:#5f1010;text-shadow:0 1px 2px #000}
+#wgry-listen[data-skin=grydient]{background:#5B5E63 url(https://decks.gryskll.com/img/skin-grydient.jpg) center/200px;border-color:#3a3c40;text-shadow:0 1px 2px #000}
+#wgry-listen[data-skin=atd]{background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),#000 url(https://decks.gryskll.com/img/skin-atd.jpg) center/200px;border-color:#fff;text-shadow:0 0 3px #000,0 0 6px #000}
+#wgry-listen[data-skin=atdwhite]{background:linear-gradient(rgba(255,255,255,.72),rgba(255,255,255,.72)),#fff url(https://decks.gryskll.com/img/skin-atd-white.jpg) center/200px;border-color:#000;color:#000;text-shadow:0 0 3px #fff,0 0 6px #fff}
+#wgry-listen.on{background:#16161a;border-color:#C2E9FF;color:#C2E9FF;text-shadow:none}
+
+@media (prefers-reduced-motion: reduce) { .gk-btn { transition: none; } }

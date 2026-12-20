@@ -1,0 +1,297 @@
+{
+  "_readme": "The one list of GRYSKLL Arcade games. It lives at arcade.gryskll.com/catalog.json, owned by gryskll/gryskll-arcade. gryskll.com reads it for the home page and Arcade page; thabeggas.com reads it for House of Traps. 'url' is where the game is played today: its gryskll.com page until it moves, then https://arcade.gryskll.com/<slug>/. 'oldPath' is its gryskll.com address, which gets a redirect when it moves. Order is the order on the live gryskll.com/arcade page.",
+  "version": 1,
+  "cabinets": {
+    "gryskll": {
+      "name": "GRYSKLL Arcade",
+      "site": "https://arcade.gryskll.com/",
+      "allow": [
+        "gryskll.com",
+        "www.gryskll.com",
+        "arcade.gryskll.com",
+        "gryskll-site.bookgryskll.workers.dev"
+      ],
+      "theme": {
+        "bg": "#120F28",
+        "panel": "#1A1638",
+        "text": "#F5E6C8",
+        "muted": "#B9B6CC",
+        "accent": "#F2C14E",
+        "accent2": "#C4161C",
+        "titleFont": "'Press Start 2P', monospace"
+      }
+    },
+    "house-of-traps": {
+      "name": "Tha Beggas House of Traps",
+      "site": null,
+      "allow": [
+        "thabeggas.com",
+        "www.thabeggas.com"
+      ],
+      "theme": {
+        "bg": "#0b0a08",
+        "panel": "#1a1611",
+        "text": "#f3ead8",
+        "muted": "#b4a68c",
+        "accent": "#e2b33c",
+        "accent2": "#d2452b",
+        "titleFont": "'Press Start 2P', monospace"
+      },
+      "_note": "No games are in this cabinet yet. Add 'house-of-traps': {'order': n} to a game once Tha Beggas pick their set."
+    }
+  },
+  "games": [
+    {
+      "slug": "castlemania",
+      "title": "CastleMania",
+      "url": "https://www.gryskll.com/castlemania",
+      "oldPath": "/castlemania",
+      "thumb": "tiles/castlemania.webp",
+      "blurb": "The 40th Night. Climb the castle. Find all 40 notes.",
+      "status": "live",
+      "new": false,
+      "order": 1,
+      "cabinets": {
+        "gryskll": {
+          "order": 1
+        }
+      },
+      "color": "#F2C14E",
+      "by": "GRYSKLL"
+    },
+    {
+      "slug": "the-beauty",
+      "title": "The Beauty",
+      "url": "https://www.gryskll.com/the-beauty",
+      "oldPath": "/the-beauty",
+      "thumb": "tiles/the-beauty.webp",
+      "blurb": "The Garden. Sing the harmonies. Skip the cut flowers. Grow the garden.",
+      "status": "live",
+      "new": false,
+      "order": 2,
+      "cabinets": {
+        "gryskll": {
+          "order": 2
+        }
+      },
+      "color": "#F5A3C7",
+      "by": "GRYSKLL"
+    },
+    {
+      "slug": "dodge-challengers",
+      "title": "Dodge Challengers",
+      "url": "https://www.gryskll.com/dodge-challengers",
+      "oldPath": "/dodge-challengers",
+      "thumb": "tiles/dodge-challengers.webp",
+      "blurb": "Competition never registers. Eyes on the road, rarely the rearview.",
+      "status": "live",
+      "new": false,
+      "order": 3,
+      "cabinets": {
+        "gryskll": {
+          "order": 3
+        }
+      },
+      "color": "#F28B82",
+      "by": "GRYSKLL"
+    },
+    {
+      "slug": "the-1520-collection",
+      "title": "The 1520 Collection",
+      "url": "https://www.gryskll.com/the-1520-collection",
+      "oldPath": "/the-1520-collection",
+      "thumb": "tiles/the-1520-collection.webp",
+      "blurb": "Three games, one binder: A Back to School Jam, Crate Queens and Pioneer Pack. The women who built Hip Hop.",
+      "status": "live",
+      "new": false,
+      "order": 4,
+      "cabinets": {
+        "gryskll": {
+          "order": 4
+        }
+      },
+      "by": "GRYSKLL"
+    },
+    {
+      "slug": "root-and-rhyme",
+      "title": "Root & Rhyme",
+      "url": "https://www.gryskll.com/root-and-rhyme",
+      "oldPath": "/root-and-rhyme",
+      "thumb": "tiles/root-and-rhyme.webp",
+      "blurb": "Thirty painted scenes. Find every piece.",
+      "status": "live",
+      "new": false,
+      "order": 5,
+      "cabinets": {
+        "gryskll": {
+          "order": 5
+        }
+      },
+      "by": "GRYSKLL"
+    },
+    {
+      "slug": "acapulco-goals",
+      "title": "Acapulco Goals",
+      "url": "https://www.gryskll.com/acapulco-goals",
+      "oldPath": "/acapulco-goals",
+      "thumb": "tiles/acapulco-goals.webp",
+      "blurb": "Look past the dispensary. Pick a play, take your shot, and learn the business behind it. 21+.",
+      "status": "live",
+      "new": true,
+      "order": 6,
+      "cabinets": {
+        "gryskll": {
+          "order": 6
+        }
+      },
+      "age": "21+",
+      "color": "#6FCF97",
+      "series": "McCain Chose Palin Games",
+      "by": "GRYSKLL"
+    },
+    {
+      "slug": "ones-and-twos",
+      "title": "Ones and Twos",
+      "url": "https://www.gryskll.com/ones-and-twos",
+      "oldPath": "/ones-and-twos",
+      "thumb": "tiles/ones-and-twos.webp",
+      "blurb": "Catch it on the one.",
+      "status": "live",
+      "new": false,
+      "order": 7,
+      "cabinets": {
+        "gryskll": {
+          "order": 7
+        }
+      },
+      "by": "GRYSKLL"
+    },
+    {
+      "slug": "stack-or-melt",
+      "title": "Stack or Melt",
+      "url": "https://www.gryskll.com/stack-or-melt",
+      "oldPath": "/stack-or-melt",
+      "thumb": "tiles/stack-or-melt.webp",
+      "blurb": "Prices rise. Cash melts. Learn what holds.",
+      "status": "live",
+      "new": false,
+      "order": 8,
+      "cabinets": {
+        "gryskll": {
+          "order": 8
+        }
+      },
+      "by": "GRYSKLL"
+    },
+    {
+      "slug": "begga-kung-fu-1",
+      "title": "Begga Kung Fu",
+      "url": "https://www.gryskll.com/begga-kung-fu-1",
+      "oldPath": "/begga-kung-fu-1",
+      "thumb": "tiles/begga-kung-fu-1.webp",
+      "blurb": "Chapter 1: short aXe. Monkey style. Straight sword. Steel fan.",
+      "status": "live",
+      "new": false,
+      "order": 9,
+      "cabinets": {
+        "gryskll": {
+          "order": 9
+        }
+      },
+      "color": "#6FCF97",
+      "by": "Tha Beggas"
+    },
+    {
+      "slug": "begga-kung-fu-2",
+      "title": "Begga Kung Fu 2",
+      "url": "https://www.gryskll.com/begga-kung-fu-2",
+      "oldPath": "/begga-kung-fu-2",
+      "thumb": "tiles/begga-kung-fu-2.webp",
+      "blurb": "Chapter 2. Break the distortions. Answer louder.",
+      "status": "live",
+      "new": false,
+      "order": 10,
+      "cabinets": {
+        "gryskll": {
+          "order": 10
+        }
+      },
+      "by": "Tha Beggas"
+    },
+    {
+      "slug": "return-to-sender",
+      "title": "Return to Sender",
+      "url": "https://www.gryskll.com/return-to-sender",
+      "oldPath": "/return-to-sender",
+      "thumb": "https://images.squarespace-cdn.com/content/v1/616f2871c498bc464cb4170d/6d7fd843-d493-4e83-8fc8-673caa23b972/Arcade+Tile+-+Return+to+Sender.png?format=500w",
+      "blurb": "Sort five days of texts, calls and emails. Spot cloned voices, fake alerts and scam links.",
+      "status": "live",
+      "new": false,
+      "order": 11,
+      "cabinets": {
+        "gryskll": {
+          "order": 11
+        }
+      },
+      "series": "McCain Chose Palin Games",
+      "by": "GRYSKLL"
+    },
+    {
+      "slug": "crate-digger",
+      "title": "Crate Digger",
+      "url": "https://www.gryskll.com/crate-digger",
+      "oldPath": "/crate-digger",
+      "thumb": "tiles/crate-digger.webp",
+      "blurb": "Flip the sleeves. Match the records. Read the liner notes.",
+      "status": "live",
+      "new": false,
+      "order": 12,
+      "cabinets": {
+        "gryskll": {
+          "order": 12
+        }
+      },
+      "color": "#A9C7E8",
+      "series": "McCain Chose Palin Games",
+      "by": "GRYSKLL"
+    },
+    {
+      "slug": "second-look",
+      "title": "Second Look",
+      "url": "https://www.gryskll.com/second-look",
+      "oldPath": "/second-look",
+      "thumb": "tiles/second-look.webp",
+      "blurb": "Call each post solid, shaky or bait. Check before you share.",
+      "status": "live",
+      "new": false,
+      "order": 13,
+      "cabinets": {
+        "gryskll": {
+          "order": 13
+        }
+      },
+      "color": "#D9D4F2",
+      "series": "McCain Chose Palin Games",
+      "by": "GRYSKLL"
+    },
+    {
+      "slug": "dyor",
+      "title": "DYOR",
+      "url": "https://www.gryskll.com/dyor",
+      "oldPath": "/dyor",
+      "thumb": "https://images.squarespace-cdn.com/content/v1/616f2871c498bc464cb4170d/d93c51d7-4918-4d71-b277-3975e4604818/DYOR+-+Arcade+Tile+1200x1200.png?format=500w",
+      "blurb": "How research works now that answers come from AI, and how to keep your own view of what is true.",
+      "status": "live",
+      "new": true,
+      "order": 14,
+      "cabinets": {
+        "gryskll": {
+          "order": 14
+        }
+      },
+      "color": "#A9C7E8",
+      "series": "McCain Chose Palin Games",
+      "by": "GRYSKLL"
+    }
+  ]
+}

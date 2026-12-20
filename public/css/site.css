@@ -31,34 +31,6 @@ h3 { font-size: clamp(20px, 2vw, 26px); }
 .muted { color: var(--muted); }
 .lede { font-size: clamp(18px, 1.8vw, 21px); }
 
-/* Mockup banner */
-.mock-banner { background: var(--mint); color: var(--ink); text-align: center; font: 600 13px/1.4 var(--font-head); padding: 7px 16px; }
-
-/* Header: black bar, skull, red MCP chip */
-.site-head { position: sticky; top: 0; z-index: 30; background: var(--black); box-shadow: 0 2px 10px rgba(0,0,0,.45); }
-.site-head .wrap { display: flex; align-items: center; gap: 18px; height: 70px; }
-.logo img { height: 46px; width: auto; }
-.nav { display: flex; align-items: center; gap: 4px; flex: 1; }
-.nav > a, .nav summary { color: var(--white); text-decoration: none; font: 500 15px/1 var(--font-head); padding: 10px 10px; cursor: pointer; list-style: none; }
-.nav summary::-webkit-details-marker { display: none; }
-.nav > a:hover, .nav summary:hover, .nav [aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
-.nav .mcp-chip { background: var(--red-live); font-weight: 700; padding: 10px 8px; }
-.nav .mcp-chip:hover { text-decoration: none; background: var(--red); }
-.nav details { position: relative; }
-.nav details > div { position: absolute; top: 100%; left: 0; background: var(--black); border: 1px solid #222; min-width: 200px; padding: 8px 0; }
-.nav details a { display: block; padding: 10px 16px; color: var(--white); text-decoration: none; font: 500 15px var(--font-head); }
-.nav details a:hover { background: #151515; }
-.head-right { display: flex; gap: 10px; align-items: center; margin-left: auto; }
-.menu-btn { display: none; background: none; border: 1px solid #fff6; color: var(--white); padding: 10px 14px; font: 600 13px var(--font-head); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
-@media (max-width: 920px) {
-  .menu-btn { display: block; }
-  .nav { display: none; position: absolute; top: 70px; left: 0; right: 0; background: var(--black); flex-direction: column; align-items: stretch; padding: 8px 24px 20px; border-top: 1px solid #222; }
-  .nav.open { display: flex; }
-  .nav > a, .nav summary { padding: 14px 4px; font-size: 17px; }
-  .nav .mcp-chip { align-self: flex-start; padding: 10px 12px; }
-  .nav details > div { position: static; border: 0; padding: 0 0 6px 14px; }
-}
-
 /* Buttons: square, caps, tracked, like the live site */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; font: 600 15px/1 var(--font-head); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; border: 2px solid currentColor; background: transparent; color: var(--white); cursor: pointer; transition: background .15s, color .15s; }
 .btn.solid { background: var(--white); border-color: var(--white); color: var(--red-deep); }
@@ -264,24 +236,6 @@ h3 { font-size: clamp(20px, 2vw, 26px); }
 .episode h3 { color: var(--white); }
 .episode p { color: var(--muted); }
 @media (max-width: 560px) { .episode { grid-template-columns: 60px 1fr; gap: 14px; } .episode .num { font-size: 44px; } }
-
-/* Join the Crewmunity band, on every page above the footer */
-.join { background: var(--black); border-top: 1px solid #1d1d1d; }
-.join .wrap { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
-.join h2 { font-size: clamp(24px, 3vw, 32px); margin: 0 0 6px; }
-.join p { margin: 0; color: var(--muted); }
-.join .btn-row { margin-top: 0; }
-
-/* Footer */
-.site-foot { background: var(--black); border-top: 1px solid #1d1d1d; padding: 44px 0 30px; }
-.foot-top { display: flex; flex-wrap: wrap; gap: 30px; justify-content: space-between; align-items: center; }
-.foot-top img { height: 74px; width: auto; }
-.socials { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-.socials a { color: var(--white); text-decoration: none; font: 500 15px var(--font-head); }
-.socials a:hover { color: var(--mint); }
-.foot-base { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-top: 30px; padding-top: 18px; border-top: 1px solid #1d1d1d; font-size: 13px; color: #8d8aa0; }
-.bk { color: var(--white); text-decoration: none; }
-.bk b { color: var(--bk-gold); font-weight: 700; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 

@@ -13,12 +13,14 @@
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700&family=Courier+Prime:wght@400;700&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700&family=Archivo+Black&family=Courier+Prime:wght@400;700&family=Inter:wght@400;600;700&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/kit/gryskll.css">
   <link rel="stylesheet" href="/css/theme.css">
   <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
 <div id="site-head"></div>
+<script src="/kit/gryskll-chrome.js" data-mockup="true" data-version="0.3.0-mockup"></script>
 <main>
   <section class="band red hero">
     <div class="wrap hero-grid">
@@ -50,9 +52,9 @@
       <div class="cabinet">
         <span class="chip-new">NOW OPEN</span>
         <h2 class="pixel">GRYSKLL ARCADE</h2>
-        <p class="muted" style="margin:0">15 free games. Play in your browser, no downloads.<br>Built to keep minds sharp.</p>
-        <div class="chips"><a href="https://www.gryskll.com/acapulco-goals" style="background:var(--a-green)">ACAPULCO GOALS<sup>NEW</sup></a><a href="https://www.gryskll.com/dyor" style="background:var(--a-blue)">DYOR<sup>NEW</sup></a><a href="https://www.gryskll.com/crate-digger" style="background:var(--a-blue)">CRATE DIGGER</a><a href="https://www.gryskll.com/second-look" style="background:var(--a-lilac)">SECOND LOOK</a><a href="https://www.gryskll.com/begga-kung-fu-1" style="background:var(--a-green)">BEGGA KUNG FU</a><a href="https://www.gryskll.com/castlemania" style="background:var(--a-yellow)">CASTLEMANIA</a><a href="https://www.gryskll.com/dodge-challengers" style="background:var(--a-salmon)">DODGE CHALLENGERS</a><a href="https://www.gryskll.com/the-beauty" style="background:var(--a-pink)">THE BEAUTY</a><a class="more" href="/arcade/">+7 MORE</a></div>
-        <a class="press" href="/arcade/">PRESS START</a>
+        <p class="muted" style="margin:0" data-arcade-count>15 free games. Play in your browser, no downloads.<br>Built to keep minds sharp.</p>
+        <div class="chips" data-arcade-chips><a href="https://www.gryskll.com/acapulco-goals" style="background:var(--a-green)">ACAPULCO GOALS<sup>NEW</sup></a><a href="https://www.gryskll.com/dyor" style="background:var(--a-blue)">DYOR<sup>NEW</sup></a><a href="https://www.gryskll.com/crate-digger" style="background:var(--a-blue)">CRATE DIGGER</a><a href="https://www.gryskll.com/second-look" style="background:var(--a-lilac)">SECOND LOOK</a><a href="https://www.gryskll.com/begga-kung-fu-1" style="background:var(--a-green)">BEGGA KUNG FU</a><a href="https://www.gryskll.com/castlemania" style="background:var(--a-yellow)">CASTLEMANIA</a><a href="https://www.gryskll.com/dodge-challengers" style="background:var(--a-salmon)">DODGE CHALLENGERS</a><a href="https://www.gryskll.com/the-beauty" style="background:var(--a-pink)">THE BEAUTY</a><a class="more" href="https://arcade.gryskll.com/">+7 MORE</a></div>
+        <a class="press" href="https://arcade.gryskll.com/">PRESS START</a>
         <p class="sub">1 PLAYER · FREE PLAY</p>
       </div>
       </div>
@@ -83,6 +85,7 @@
 <div id="site-foot"></div>
 <script src="/js/config.js"></script>
 <script src="/js/site.js"></script>
+<script src="/js/arcade.js"></script>
 <script src="/js/catalog.js"></script>
 </body>
 </html>

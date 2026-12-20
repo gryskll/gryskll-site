@@ -1,25 +1,26 @@
-/* GRYSKLL look. Change colors and fonts here only.
+/* GRYSKLL look. The colors and fonts shared with the arcade live in kit/gryskll.css;
+   this file names them for the site and adds the site-only ones.
    Taken from the live gryskll.com home and /mcp pages, and the McCain Chose Palin brand sheet.
 
    Fonts on the live site that are paid Adobe fonts have free stand-ins here:
    obviously-wide -> Archivo (expanded width), aktiv-grotesk -> Space Grotesk. */
 :root {
   /* McCain Chose Palin brand sheet */
-  --red: #8F0707;          /* Red. Primary. Background. */
-  --red-deep: #6E0505;
-  --red-live: #C4161C;     /* the brighter red the live /mcp hero uses today [pick one] */
-  --mint: #C2E9FF;         /* Frosted Mint. Accent letters, bold weight. */
-  --white: #FFFFFF;
+  --red: var(--gk-red);          /* Red. Primary. Background. */
+  --red-deep: var(--gk-red-deep);
+  --red-live: var(--gk-red-live);     /* the brighter red the live /mcp hero uses today [pick one] */
+  --mint: var(--gk-mint);         /* Frosted Mint. Accent letters, bold weight. */
+  --white: var(--gk-white);
 
   /* From the live site */
-  --navy: #0B0A1A;         /* main dark sections */
-  --ink: #141225;          /* text on cream */
-  --cream: #F3F1EA;        /* light sections */
-  --black: #000000;        /* header, footer, arcade */
+  --navy: var(--gk-navy);         /* main dark sections */
+  --ink: var(--gk-ink);          /* text on cream */
+  --cream: var(--gk-cream);        /* light sections */
+  --black: var(--gk-black);        /* header, footer, arcade */
   --night: #120F28;        /* arcade cabinet */
   --panel: #17152E;
   --line: #2B2846;
-  --muted: #B9B6CC;
+  --muted: var(--gk-muted);
 
   /* Arcade chips, as on the home page */
   --a-yellow: #F2C14E;
@@ -30,11 +31,11 @@
   --a-pink: #F5A3C7;
   --a-cream: #F5E6C8;
 
-  --bk-gold: #C9A227;      /* BetweenKeys gold for the footer credit [confirm hex] */
+  --bk-gold: var(--gk-bk-gold);      /* BetweenKeys gold for the footer credit [confirm hex] */
 
-  --font-mono: 'Courier Prime', 'Courier New', Courier, monospace;
-  --font-head: 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'Space Grotesk', system-ui, sans-serif;
-  --font-wide: 'Archivo', 'Space Grotesk', sans-serif;
-  --font-pixel: 'Press Start 2P', monospace;
+  --font-mono: var(--gk-font-mono);
+  --font-head: var(--gk-font-head);
+  --font-body: var(--gk-font-body);
+  --font-wide: var(--gk-font-wide);
+  --font-pixel: var(--gk-font-pixel);
 }

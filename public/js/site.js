@@ -1,6 +1,5 @@
-// Header, footer and the Join the Crewmunity band for every page, written once.
-// Pages only need <div id="site-head"></div> and <div id="site-foot"></div>.
-// Also fills in artwork: <img data-art="asset-id/File+Name.png"> gets its address here,
+// The header, nav, footer and Listen button come from kit/gryskll-chrome.js (shared with the arcade).
+// This file fills in artwork: <img data-art="asset-id/File+Name.png"> gets its address here,
 // so moving art off Squarespace is one switch in config.js.
 (function () {
   const C = window.GRYSKLL;
@@ -28,61 +27,6 @@
     });
   }
   window.fillArt = fillArt;
-
-  const head = document.getElementById('site-head');
-  if (head) {
-    const nav = C.nav.map(n => n.items
-      ? `<details><summary>${esc(n.label)}</summary><div>${n.items.map(([h, l]) => `<a href="${h}">${esc(l)}</a>`).join('')}</div></details>`
-      : `<a href="${n.href}"${n.chip ? ' class="mcp-chip"' : ''}${here.startsWith(n.href) ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`).join('');
-    head.replaceWith(el(`
-      <header class="site-head">
-        ${C.mockup ? '<div class="mock-banner">Mockup preview. Nothing here is live yet. Prices and some links are placeholders.</div>' : ''}
-        <div class="wrap">
-          <a class="logo" href="/" aria-label="GRYSKLL home"><img src="/img/gryscale-skull.png" alt="GRYSKLL" width="39" height="46"></a>
-          <nav class="nav" id="nav">${nav}</nav>
-          <div class="head-right">
-            <a class="btn small" href="${C.links.gryce}">Members</a>
-            <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
-          </div>
-        </div>
-      </header>`));
-    const btn = document.querySelector('.menu-btn'), n = document.getElementById('nav');
-    btn.addEventListener('click', () => btn.setAttribute('aria-expanded', String(n.classList.toggle('open'))));
-    // Close dropdowns when another opens or on an outside click
-    document.addEventListener('click', e => document.querySelectorAll('.nav details[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }));
-  }
-
-  const foot = document.getElementById('site-foot');
-  if (foot) {
-    const L = C.links;
-    foot.replaceWith(el(`
-      <div>
-        <section class="join band tight">
-          <div class="wrap">
-            <div>
-              <h2>Welcome to the Crewmunity.</h2>
-              <p>Connect with The Crew on Patreon. Follow on Bandcamp for every release.</p>
-            </div>
-            <div class="btn-row">
-              <a class="btn solid" href="${L.patreon}">Join on Patreon</a>
-              <a class="btn" href="${L.bandcampCrewmunity}">Join on Bandcamp</a>
-            </div>
-          </div>
-        </section>
-        <footer class="site-foot">
-          <div class="wrap">
-            <div class="foot-top">
-              <a href="/" aria-label="GRYSKLL home"><img src="/img/gryscale-skull.png" alt="GRYSKLL" width="63" height="74"></a>
-              <nav class="socials" aria-label="GRYSKLL elsewhere">${C.socials.map(([n, u]) => `<a href="${u}">${esc(n)}</a>`).join('')}</nav>
-            </div>
-            <div class="foot-base">
-              <span>More than music. It's a movement. · v${esc(C.version)}</span>
-              <a class="bk" href="${L.betweenkeys}">Designed Between<b>Keys</b></a>
-            </div>
-          </div>
-        </footer>
-      </div>`));
-  }
 
   // Catalog strip arrows
   document.querySelectorAll('.strip-wrap').forEach(w => {

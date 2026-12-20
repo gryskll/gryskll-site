@@ -13,51 +13,102 @@
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700&family=Courier+Prime:wght@400;700&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700&family=Archivo+Black&family=Courier+Prime:wght@400;700&family=Inter:wght@400;600;700&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/kit/gryskll.css">
   <link rel="stylesheet" href="/css/theme.css">
   <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
 <div id="site-head"></div>
+<script src="/kit/gryskll-chrome.js" data-mockup="true" data-version="0.3.0-mockup"></script>
 <main>
-  <section class="page-hero ">
-    <div class="wrap">
-      <p class="bracket-label">[the gryskll <b>saga</b>]</p>
-      <h1>Every project is an episode.</h1>
-      <p class="lede">GRYSKLL started in 2021 as six people trading verses on Instagram Reels. Nobody planned a story. One showed up anyway. Every project is numbered by where it falls in the story rather than when it dropped.</p>
-      <div class="btn-row"><a class="btn solid" href="https://gryskll.bandcamp.com">Listen on Bandcamp</a><a class="btn " href="#catalog">All releases</a></div>
+<div class="wrap" style="padding-top:32px;padding-bottom:48px">
+<!-- Shaah's Saga page design, from wgry-decks docs/squarespace-saga-page.html. GRYSKLL Decks links here. Keep the two in step. -->
+<style>
+#gry-saga{--sk:#8F0707;--sk-ink:#fff;--sk-edge:#5f1010;--sk-img:url(https://decks.gryskll.com/img/skin-redskll.jpg);--sk-shade:linear-gradient(rgba(58,3,3,.35),rgba(13,13,15,.75));--sk-hi:#C2E9FF}
+#gry-saga[data-skin=grydient]{--sk:#5B5E63;--sk-edge:#3a3c40;--sk-img:url(https://decks.gryskll.com/img/skin-grydient.jpg);--sk-shade:linear-gradient(rgba(20,21,24,.3),rgba(13,13,15,.75))}
+#gry-saga[data-skin=atd]{--sk:#000;--sk-edge:#fff;--sk-img:url(https://decks.gryskll.com/img/skin-atd.jpg);--sk-shade:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.86))}
+#gry-saga[data-skin=atdwhite]{--sk:#fff;--sk-ink:#000;--sk-edge:#000;--sk-img:url(https://decks.gryskll.com/img/skin-atd-white.jpg);--sk-shade:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.88));--sk-hi:#000}
+#gry-saga{background:#0d0d0f;color:#ecebe6;font:17px/1.6 Inter,system-ui,sans-serif;border-radius:18px;overflow:hidden;container-type:inline-size}
+#gry-saga *{box-sizing:border-box;letter-spacing:normal;text-transform:none}
+#gry-saga p{margin:0 0 12px}
+#gry-saga .hero{background:var(--sk-shade),var(--sk) var(--sk-img) center/320px;padding:44px 22px 36px;text-align:center;color:var(--sk-ink);border-bottom:2px solid var(--sk-edge)}
+#gry-saga .hero img{width:84px;height:auto}
+#gry-saga h1{font:clamp(36px,9vw,64px)/1.05 'Archivo Black',sans-serif;margin:14px 0 12px;color:var(--sk-ink)}
+#gry-saga h1 b{color:var(--sk-hi);font-weight:400}
+#gry-saga .hero p{max-width:560px;margin:0 auto 10px}
+#gry-saga .sec{padding:32px 22px;border-top:1px solid #1e1e24;max-width:900px;margin:0 auto}
+#gry-saga .ep{display:grid;gap:18px;align-items:start}
+@container (min-width:640px){#gry-saga .ep{grid-template-columns:260px 1fr}}
+#gry-saga .ep img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid #2a2a31;display:block}
+#gry-saga .eyebrow{font:700 12px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C2E9FF;margin-bottom:6px}
+#gry-saga h2{font:clamp(26px,5vw,34px)/1.1 'Archivo Black',sans-serif;margin:0 0 12px;color:#ecebe6}
+#gry-saga a.btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 18px;border-radius:14px;font:700 16px Inter,sans-serif;text-decoration:none;width:100%;margin-top:6px}
+#gry-saga .red{background:linear-gradient(transparent,transparent),var(--sk) var(--sk-img) center/256px;color:var(--sk-ink);border:1.5px solid var(--sk-edge);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#gry-saga .end{text-align:center}
+#gry-saga .end .btns{display:grid;gap:10px;max-width:560px;margin:18px auto 0}
+</style>
+<div id="gry-saga">
+<script>try{var s=localStorage.getItem("gryskllDecksSkin");if(/^(redskll|grydient|atd|atdwhite)$/.test(s))document.currentScript.parentNode.setAttribute("data-skin",s)}catch(e){}</script>
+  <div class="hero">
+    <img src="https://decks.gryskll.com/img/skull-marble.png" alt="">
+    <h1>The GRYSKLL <b>Saga</b></h1>
+    <p>GRYSKLL started in 2021 as six people trading verses on Instagram Reels. Nobody planned a story. One showed up anyway.</p>
+    <p>Every GRYSKLL project is an episode, numbered by where it falls in the story rather than when it dropped.</p>
+  </div>
+
+  <div class="sec ep">
+    <img src="https://images.squarespace-cdn.com/content/v1/616f2871c498bc464cb4170d/1707750941657-FBUV4CXMQ92DEKEKV7BZ/The_Interlude_Cover_Art+v3.JPG" alt="The Interlude cover art">
+    <div>
+      <div class="eyebrow">Episode 0</div>
+      <h2>The Interlude</h2>
+      <p>1.to.Dial over Dragon's Pitchfork beats, engineered and co-produced by Qthulhu. This prequel EP came out in January 2024, after A Tension Deficit, but its first song, Many Zippers, was made before GRYSKLL existed. Every story has a before.</p>
+      <a class="btn red" href="/the-interlude/">Go to The Interlude page</a>
     </div>
-  </section>
-  <section class="band navy">
-    <div class="wrap" style="max-width:980px">
-        <article class="episode" id="interlude" style="grid-template-columns:110px 1fr 160px">
-          <span class="num">0</span>
-          <div><p class="kicker" style="color:var(--mint)">Episode 0</p><h3>The Interlude</h3><p>By 1.to.Dial over Dragon's Pitchfork beats. Engineered and co-produced by Qthulhu. Episode 0, the prequel, because its first song, Many Zippers, was made before GRYSKLL formed. Released January 2024.</p><a class="btn small" href="https://gryskll.bandcamp.com">Listen</a></div>
-          <img data-art="0b8fd5a9-5514-46e6-91e0-bfd19b4cbace/The_Interlude_Cover_Art+v3.JPG" data-w="500" alt="The Interlude cover art" loading="lazy" style="width:160px;aspect-ratio:1;object-fit:cover">
-        </article>
-        <article class="episode" id="atd" style="grid-template-columns:110px 1fr 160px">
-          <span class="num">1</span>
-          <div><p class="kicker" style="color:var(--mint)">Episode 1</p><h3>A Tension Deficit</h3><p>GRYSKLL's debut project. Five members, August 2023. Remastered this fall with new mixes from Qthulhu, and pressed to vinyl for the first time with The Interlude on the B side. It ends with America in Cursive. Listen to how it ends.</p><a class="btn small" href="https://gryskll.bandcamp.com">Listen</a></div>
-          <img data-art="1707750919456-R63WLR8MFPIARNV882A5/A+Tensions+Deficit+Cover+%28X%29.jpg" data-w="500" alt="A Tension Deficit cover art" loading="lazy" style="width:160px;aspect-ratio:1;object-fit:cover">
-        </article>
-        <article class="episode" id="not-checkers" style="grid-template-columns:110px 1fr 160px">
-          <span class="num">2</span>
-          <div><p class="kicker" style="color:var(--mint)">Episode 2</p><h3>Not Checkers</h3><p>Qthulhu over Bobby Fischer beats, with GRYSKLL members on most of the songs. The crew was gathering. Released June 2025.</p><a class="btn small" href="https://gryskll.bandcamp.com">Listen</a></div>
-          <img data-art="1580ae5e-38f6-4b52-8257-4e325e8cbb05/Not+Checkers+Cover+Art.jpeg" data-w="500" alt="Not Checkers cover art" loading="lazy" style="width:160px;aspect-ratio:1;object-fit:cover">
-        </article>
-        <article class="episode" id="mcp" style="grid-template-columns:110px 1fr 160px">
-          <span class="num">3</span>
-          <div><p class="kicker" style="color:var(--mint)">Episode 3</p><h3>McCain Chose Palin</h3><p>The first full-length. It started under another name, and 12 of 16 members are on it. Seven of its songs are already out. A few have been sitting in plain sight since 2024. It's being heard first through the MCP Listening Study.</p><a class="btn small" href="/mcp/">Enter the Study</a></div>
-          <a class="cover-mcp" href="/mcp/" style="width:160px"><span style="font-size:9px">[mccain chose <b>palin</b>]</span></a>
-        </article>
-      <p class="muted" style="margin-top:28px">Some of the connections between episodes are in the music. Others are in places you'd have to go looking. Start at Episode 0 and go all the way through. More episodes are in development.</p>
+  </div>
+
+  <div class="sec ep">
+    <img src="https://images.squarespace-cdn.com/content/v1/616f2871c498bc464cb4170d/1707750919456-R63WLR8MFPIARNV882A5/A+Tensions+Deficit+Cover+%28X%29.jpg" alt="A Tension Deficit cover art">
+    <div>
+      <div class="eyebrow">Episode 1</div>
+      <h2>A Tension Deficit</h2>
+      <p>The debut EP. Five members, August 2023. Remastered in 2026 with new mixes from Qthulhu, and on its way to becoming GRYSKLL's first release on wax, with The Interlude on the B side. It ends with America in Cursive. Listen to how it ends.</p>
+      <a class="btn red" href="/a-tension-deficit/">Go to the A Tension Deficit page</a>
     </div>
-  </section>
-  <section class="sky" id="releases" data-sky="87d5ef18-46e0-4106-b433-9ef88925d736/GRYSKLL+Arcade+Background.png">
-    <div class="band tight" style="padding-bottom:28px"><div class="wrap band-head" style="margin:0"><h2 class="wide" style="font-size:clamp(24px,2.6vw,30px);margin-bottom:6px">The Catalog</h2><p>Over 30 releases since 2021, and more on the way. Newest first. Releases land on Bandcamp, Patreon and here first, then everywhere else a month later.</p></div></div>
-    <div class="strip-wrap"><button class="strip-btn prev" aria-label="Earlier releases">←</button><div class="strip" id="catalog"></div><button class="strip-btn next" aria-label="More releases">→</button></div>
-    <div class="band tight"><div class="wrap center"><p class="kicker">Listen everywhere</p><div class="listen"><a class="btn small" href="https://gryskll.bandcamp.com">Bandcamp</a><a class="btn small" href="https://youtube.com/playlist?list=PLKlrvhekYJfZ1JvqhZjcv7wlGo6ap_320">YouTube</a><a class="btn small" href="https://open.spotify.com/artist/7JfIuA90IoBJDoJYjxFqz4">Spotify</a><a class="btn small" href="https://music.apple.com/us/artist/gryskll/1580076092">Apple Music</a><a class="btn small" href="https://music.amazon.com/artists/B09C2KPP3P/gryskll">Amazon Music</a><a class="btn small" href="https://listen.tidal.com/artist/27776463">Tidal</a></div></div></div>
-  </section>
+  </div>
+
+  <div class="sec ep">
+    <img src="https://images.squarespace-cdn.com/content/v1/616f2871c498bc464cb4170d/1580ae5e-38f6-4b52-8257-4e325e8cbb05/Not+Checkers+Cover+Art.jpeg" alt="Not Checkers cover art">
+    <div>
+      <div class="eyebrow">Episode 2</div>
+      <h2>Not Checkers</h2>
+      <p>Qthulhu over Bobby Fischer beats, with GRYSKLL members on most of the songs. The crew was gathering. Released in June 2025.</p>
+      <a class="btn red" href="/not-checkers/">Go to the Not Checkers page</a>
+    </div>
+  </div>
+
+  <div class="sec ep">
+    <img src="https://images.squarespace-cdn.com/content/v1/616f2871c498bc464cb4170d/bbcfd941-cdc7-48b8-a19c-a4a10a6f1da1/McCain+Chose+Palin+Cover+Art+FINAL.png" alt="McCain Chose Palin cover art">
+    <div>
+      <div class="eyebrow">Episode 3</div>
+      <h2>McCain Chose Palin</h2>
+      <p>GRYSKLL's first album. It started under another name, and 12 of 16 members are on it. Seven of its songs are already out. A few have been sitting in plain sight since 2024. It's being heard first through the MCP Listening Study.</p>
+      <a class="btn red" href="/mcp/">Go to the McCain Chose Palin page</a>
+    </div>
+  </div>
+
+  <div class="sec end">
+    <div class="eyebrow">The Bridges</div>
+    <h2>Start at Episode 0</h2>
+    <p>Some of the connections between episodes are in the music. Others are in places you'd have to go looking. Start at Episode 0 and go all the way through.</p>
+    <p>More episodes are in development.</p>
+    <div class="btns">
+      <a class="btn red" href="/decks/">Hear it on GRYSKLL Decks</a>
+    </div>
+  </div>
+</div>
+
+</div>
 </main>
 <div id="site-foot"></div>
 <script src="/js/config.js"></script>

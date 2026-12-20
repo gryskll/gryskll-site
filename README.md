@@ -29,7 +29,8 @@ Addresses match the Squarespace ones where they existed, so old links keep worki
 - `public/data/catalog.json`: every release, newest first, with its cover.
 - Artwork still lives on Squarespace's image host. `scripts/pull-art.sh` copies it into `public/img/art/` (run it on your own computer before Squarespace is cancelled), then set `localArt: true` in `js/config.js`.
 - `public/_headers`: security settings. `public/_redirects`: old Squarespace addresses.
-- `arcade-hub/`: the shared arcade, ready to move to its own repository.
+- `public/kit/`: the shared look (header, nav, footer, Listen button, colors, fonts) that arcade.gryskll.com copies.
+- `handoff/arcade/`: the cabinet, the starting list of games and the tiles, for gryskll/gryskll-arcade. See ARCADE.md.
 - `tests/site.spec.mjs`: clicks through every page at phone and desktop size.
 
 ## Run it

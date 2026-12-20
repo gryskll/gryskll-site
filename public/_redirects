@@ -20,9 +20,9 @@
 /shop/music /the-gryskll-saga/#releases 302
 /cart https://gryskll.square.site 302
 
-# Arcade games: each moves to the arcade hub before Squarespace is cancelled (ARCADE.md).
-# Until then they stay where they are. After the move, for example:
-# /castlemania https://arcade.betweenkeys.org/games/castlemania/ 301
+# Arcade games live at arcade.gryskll.com. Each old address gets a line here once its game
+# has moved (full list in ARCADE.md), for example:
+# /castlemania https://arcade.gryskll.com/castlemania/ 301
 
 # Still on Squarespace, to rebuild or redirect before launch [decide]:
 # /project2025  /rhhr  /bettermoves extras

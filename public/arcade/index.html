@@ -13,12 +13,14 @@
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700&family=Courier+Prime:wght@400;700&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700&family=Archivo+Black&family=Courier+Prime:wght@400;700&family=Inter:wght@400;600;700&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/kit/gryskll.css">
   <link rel="stylesheet" href="/css/theme.css">
   <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
 <div id="site-head"></div>
+<script src="/kit/gryskll-chrome.js" data-mockup="true" data-version="0.3.0-mockup"></script>
 <main>
   <section class="page-hero sky center" data-sky="87d5ef18-46e0-4106-b433-9ef88925d736/GRYSKLL+Arcade+Background.png">
     <div class="wrap">
@@ -30,23 +32,20 @@
   <section class="band sky" data-sky="87d5ef18-46e0-4106-b433-9ef88925d736/GRYSKLL+Arcade+Background.png">
     <div class="wrap">
       <div class="arcade-shell">
-        <!-- The whole arcade is these two lines. thabeggas.com uses the same two lines with "house-of-traps". -->
+        <!-- The cabinet comes from the arcade itself (arcade.gryskll.com/cabinet.js and catalog.json).
+             thabeggas.com uses the same two lines with data-arcade="house-of-traps". -->
         <div id="arcade" data-arcade="gryskll"></div>
+        <div class="center" data-arcade-fallback hidden>
+          <p class="lede" style="margin:0 auto 6px">Every game is at the GRYSKLL Arcade.</p>
+          <div class="btn-row"><a class="btn solid" href="https://arcade.gryskll.com/">Play at the GRYSKLL Arcade</a></div>
+        </div>
       </div>
-      <div class="btn-row center"><a class="btn" href="/hub/demo/house-of-traps.html">See the same games as House of Traps</a></div>
     </div>
   </section>
 </main>
 <div id="site-foot"></div>
 <script src="/js/config.js"></script>
 <script src="/js/site.js"></script>
-<script>
-  // Load the cabinet from the shared hub. Until the hub is live, use the preview copy in /hub/.
-  (function () {
-    const C = window.GRYSKLL;
-    function load(src, onerror) { const s = document.createElement('script'); s.src = src; s.onerror = onerror; document.body.append(s); }
-    load(C.arcadeHub + '/cabinet.js', () => { document.getElementById('arcade').dataset.catalog = C.arcadeFallback; load('/hub/cabinet.js'); });
-  })();
-</script>
+<script src="/js/arcade.js"></script>
 </body>
 </html>
