@@ -1,5 +1,7 @@
 # The GRYSKLL Arcade
 
+**Retired here (Dec 20, 2026):** the `arcade-hub/` folder and the `public/hub/` preview are gone from this repo for good. The arcade, its games, `catalog.json` and `cabinet.js` live only in gryskll/gryskll-arcade. `handoff/arcade/` is kept only as the test stand-in for arcade.gryskll.com (tests/site.spec.mjs); the arcade does not copy from it any more.
+
 Settled Dec 20, 2026: the arcade lives at **arcade.gryskll.com**, in **gryskll/gryskll-arcade** (Cloudflare Pages project `gryskll-arcade`). It owns the games (one folder each, `/<game-slug>/`), the one list of games (`catalog.json`), the cabinet (`cabinet.js`) and the play stats. This repo builds no games and keeps no list of its own.
 
 What this site does:
@@ -43,6 +45,10 @@ While gryskll.com is on Squarespace, each redirect is one line in Squarespace's 
 ```
 
 After gryskll.com moves to Cloudflare, the same lines go in `public/_redirects`.
+
+## Redirects
+
+`python3 scripts/arcade-redirects.py` rewrites the arcade block at the end of `public/_redirects` from https://arcade.gryskll.com/catalog.json: every live game with an `oldPath`, plus /arcade, goes to arcade.gryskll.com with a 301. Run it whenever the arcade's list changes, then open a pull request. Games the catalog doesn't list with an `oldPath` yet sit in their own short block just above, by hand.
 
 ## Moved (Dec 20, 2026)
 

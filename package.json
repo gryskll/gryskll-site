@@ -2,6 +2,6 @@
   "name": "gryskll-site",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node tests/site.spec.mjs", "dev": "npx wrangler dev" },
+  "scripts": { "test": "node tests/site.spec.mjs && node tests/all-pages.spec.mjs", "dev": "npx wrangler dev" },
   "devDependencies": { "playwright": "1.63.0" }
 }

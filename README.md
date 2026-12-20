@@ -30,8 +30,11 @@ Addresses match the Squarespace ones where they existed, so old links keep worki
 - Artwork still lives on Squarespace's image host. `scripts/pull-art.sh` copies it into `public/img/art/` (run it on your own computer before Squarespace is cancelled), then set `localArt: true` in `js/config.js`.
 - `public/_headers`: security settings. `public/_redirects`: old Squarespace addresses.
 - `public/kit/`: the shared look (header, nav, footer, Listen button, colors, fonts) that arcade.gryskll.com copies.
-- `handoff/arcade/`: the cabinet, the starting list of games and the tiles, for gryskll/gryskll-arcade. See ARCADE.md.
-- `tests/site.spec.mjs`: clicks through every page at phone and desktop size.
+- `handoff/arcade/`: retired; kept only as the test stand-in for arcade.gryskll.com. See ARCADE.md.
+- `scripts/arcade-redirects.py`: writes the old game addresses into `_redirects` from the arcade's catalog.json.
+- `js/config.js`: `GRYSKLL_SITE_VERSION` is the one place the version lives; the footer shows it.
+- `tests/site.spec.mjs`: the main pages at phone and desktop size: header, footer, Listen button, no sideways scroll, shop filter, arcade chips and nav from the arcade's list, Decks player, Saga episodes, no script errors.
+- `tests/all-pages.spec.mjs`: every page in public/ at phone size: header and footer drawn, no sideways scroll, no script errors.
 
 ## Run it
 

@@ -1,3 +1,5 @@
+> **Retired Dec 20, 2026.** The arcade now has its own copy of everything here, and the kit is copied from `public/kit/`. This folder is kept only as the test stand-in for arcade.gryskll.com.
+
 # For gryskll/gryskll-arcade: what to copy from the site
 
 The arcade at arcade.gryskll.com owns its games, its list of games and the cabinet. The site owns the shared look. Nothing here is loaded from the site at run time: the arcade keeps its own copies, so a slow or broken site can never break the arcade.

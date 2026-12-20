@@ -1,6 +1,6 @@
 # Moving gryskll.com to Cloudflare
 
-**Status: plan only. Nothing has moved.** Today gryskll.com's DNS and site are at Squarespace, and gryCE lives at gryce.gryskll.com on Cloudflare Pages through one CNAME record in Squarespace DNS.
+**Status: plan only. Nothing has moved.** Today gryskll.com's DNS and site are at Squarespace, and gryCE (gryce.gryskll.com) and the GRYSKLL Arcade (arcade.gryskll.com) each live on Cloudflare Pages through one CNAME record in Squarespace DNS.
 
 The order below keeps email and gryCE working the whole way, and keeps the Squarespace site up until the new one is checked.
 
@@ -17,6 +17,7 @@ The order below keeps email and gryCE working the whole way, and keeps the Squar
 6. **Add gryskll.com to Cloudflare.** Cloudflare dashboard, as the account that owns gryCE's Pages project: Add a domain, gryskll.com, Free plan. Cloudflare scans and imports the existing records. Compare its list against your screenshots record by record, and add anything missing. At this point, leave the root and www records pointing at Squarespace.
 7. **Check the gryce record in Cloudflare.** It should be a CNAME from `gryce` to the gryCE Pages project's pages.dev address. Keep it **DNS only** (grey cloud) for the switch. In the Pages project, Custom domains, gryce.gryskll.com should still show Active after nameservers change. If it asks to verify again, follow its prompt.
 8. **Change the nameservers** at the registrar to the two Cloudflare gives you. Wait until Cloudflare emails that gryskll.com is active (minutes to a few hours). The Squarespace site still shows, because the root records still point there.
+8b. **Check the arcade record in Cloudflare the same way.** A CNAME from `arcade` to the gryskll-arcade Pages project's pages.dev address, **DNS only** (grey cloud). In that Pages project, Custom domains, arcade.gryskll.com should still show Active. Open https://arcade.gryskll.com and play one game.
 9. **Send a test email to and from a gryskll.com address**, and sign in to gryCE. Both must work before going further.
 
 ## Switching the site
@@ -29,5 +30,6 @@ The order below keeps email and gryCE working the whole way, and keeps the Squar
 ## Not changing
 
 - gryCE's address and Supabase sign-in stay the same.
+- arcade.gryskll.com stays on its Pages project, unchanged.
 - Email stays with whoever hosts it today.
 - The shop moves separately (SHOP.md). It can move before or after DNS.
