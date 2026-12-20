@@ -14,7 +14,7 @@ const server = createServer(async (req, res) => {
 }).listen(0);
 const base = `http://localhost:${server.address().port}`;
 
-const pages = ['/', '/mcp/', '/the-gryskll-saga/', '/decks/', '/gcu-collabs/', '/about/', '/shop/', '/services/', '/arcade/', '/bettermoves/', '/gryspace/', '/gradeskll/', '/nope/'];
+const pages = ['/', '/mcp/', '/the-gryskll-saga/', '/decks/', '/gcu-collabs/', '/about/', '/shop/', '/services/', '/bettermoves/', '/gryspace/', '/gradeskll/', '/nope/'];
 // Stand-in for arcade.gryskll.com: the cabinet and list the arcade will copy from handoff/arcade/.
 const ARCADE_DIR = new URL('../handoff/arcade/', import.meta.url).pathname;
 const arcadeUp = async ctx => ctx.route('https://arcade.gryskll.com/**', async r => {
@@ -49,11 +49,6 @@ for (const [label, opts] of [['phone', devices['iPhone 13']], ['desktop', { view
   ok(await page.locator('.product').count() === 1, `${label} shop filter works`);
   ok((await page.locator('.product a.btn').first().getAttribute('href')).startsWith('https://gryskll.square.site/'), `${label} Get it links to Square Online`);
 
-  await page.goto(base + '/arcade/');
-  const cab = page.locator('[data-arcade="gryskll"]');
-  await page.waitForFunction(() => document.querySelector('[data-arcade]')?.shadowRoot?.querySelector('.game'));
-  const titles = await cab.evaluate(h => [...h.shadowRoot.querySelectorAll('h3')].map(e => e.textContent));
-  ok(titles[0] === 'CastleMania' && titles.length === 14 && !titles.join().includes('Castlevania'), `${label} arcade cabinet comes from arcade.gryskll.com: 14 games, live order`);
   await page.goto(base + '/');
   await page.waitForFunction(() => document.querySelector('[data-arcade-chips] a')?.textContent === 'CASTLEMANIA');
   ok((await page.locator('[data-arcade-chips] .more').textContent()) === '+6 MORE', `${label} home arcade chips read the arcade's list`);
@@ -64,14 +59,6 @@ for (const [label, opts] of [['phone', devices['iPhone 13']], ['desktop', { view
   await page.goto(base + '/the-gryskll-saga/');
   ok(await page.locator('#gry-saga .ep').count() === 4, `${label} Saga page shows Episodes 0 to 3`);
 
-  // Arcade down: the page still offers a way to play
-  const ctx2 = await browser.newContext({ ...opts, browserName: undefined, defaultBrowserType: undefined });
-  await ctx2.route('https://arcade.gryskll.com/**', r => r.abort());
-  await ctx2.route(/fonts\.|decks\.gryskll|squarespace-cdn|ytimg/, r => r.abort());
-  const p2 = await ctx2.newPage();
-  await p2.goto(base + '/arcade/'); await p2.waitForSelector('[data-arcade-fallback]:not([hidden])');
-  ok(true, `${label} arcade unreachable: Play at the GRYSKLL Arcade button shows`);
-  await ctx2.close();
 
   await page.goto(base + '/');
   await page.waitForSelector('#catalog a');

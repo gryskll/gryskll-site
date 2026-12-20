@@ -6,7 +6,7 @@ What this site does:
 
 - **Nav:** Arcade goes to `https://arcade.gryskll.com/` (kit/gryskll-chrome.js).
 - **Home page:** the cabinet teaser's chips read arcade.gryskll.com/catalog.json (js/arcade.js). If the list can't be reached, the chips copied from the live home page stay.
-- **/arcade/:** shows the cabinet from arcade.gryskll.com/cabinet.js, or a Play at the GRYSKLL Arcade button if it can't load. Once the arcade has its own front page, /arcade becomes a redirect to it (302 while this is a mockup, 301 at launch): one front page, one list, nothing to keep in step.
+- **/arcade:** redirects to arcade.gryskll.com, which has its own front page since Dec 20, 2026 (302 while this is a mockup, 301 at launch): one front page, one list, nothing to keep in step.
 - **The shared look:** public/kit/. What the arcade copies, the catalog fields and the headers it needs are in `handoff/arcade/README.md`.
 
 ## Old game addresses
@@ -43,3 +43,7 @@ While gryskll.com is on Squarespace, each redirect is one line in Squarespace's 
 ```
 
 After gryskll.com moves to Cloudflare, the same lines go in `public/_redirects`.
+
+## Moved (Dec 20, 2026)
+
+19 game folders are live at arcade.gryskll.com, and their old addresses redirect there in `public/_redirects`. Still on Squarespace, waiting on Shaah: /castlemania-1, /castlemania-2, /castlemania2, /castlemania2025, /freq-phase, /arcadev1, /arcade-feedback.

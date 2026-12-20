@@ -21,7 +21,10 @@
     const games = mine(cat);
     if (!games.length) return;
     const shown = games.slice(0, 8);
-    chips.innerHTML = shown.map(g => `<a href="${esc(g.url)}"${g.color ? ` style="background:${esc(g.color)}"` : ''}>${esc(g.title.toUpperCase())}${g.new ? '<sup>NEW</sup>' : ''}</a>`).join('')
+    // Game addresses in the list are relative to the arcade. Chips without a color of their own
+    // take the home page's chip colors in turn.
+    const PALETTE = ['var(--a-green)', 'var(--a-blue)', 'var(--a-lilac)', 'var(--a-yellow)', 'var(--a-salmon)', 'var(--a-pink)'];
+    chips.innerHTML = shown.map((g, i) => `<a href="${esc(new URL(g.url, ARCADE).href)}" style="background:${esc(g.color || PALETTE[i % PALETTE.length])}">${esc(g.title.toUpperCase())}${g.new ? '<sup>NEW</sup>' : ''}</a>`).join('')
       + (games.length > shown.length ? `<a class="more" href="${ARCADE}">+${games.length - shown.length} MORE</a>` : '');
     const count = document.querySelector('[data-arcade-count]');
     if (count) count.firstChild.textContent = `${games.length} free games. Play in your browser, no downloads.`;
