@@ -1,0 +1,11 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://arcade.betweenkeys.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://arcade.betweenkeys.org; frame-src https://www.youtube-nocookie.com https://bandcamp.com; form-action 'self' mailto:; base-uri 'self'; frame-ancestors 'none'
+  X-Robots-Tag: noindex
+
+/data/*
+  Cache-Control: no-cache

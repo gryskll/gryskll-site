@@ -1,0 +1,16 @@
+// The shared arcade hub. Static files only: catalog.json, cabinet.js and one folder per game.
+// Planned to move into its own repository once the plan is approved (see ARCADE.md).
+{
+  "name": "arcade-hub",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": true,
+  "preview_urls": true,
+  "observability": { "enabled": true }
+  // Custom domain goes here once it's picked, for example:
+  // "routes": [{ "pattern": "arcade.betweenkeys.org", "custom_domain": true }]
+}

@@ -1,0 +1,20 @@
+// The GRYSKLL site. A Cloudflare Worker that serves the files in public/. No code runs yet.
+// Matches the BetweenKeys default: Worker, preview link for every branch, Workers Logs on.
+{
+  "name": "gryskll-site",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": true,
+  "preview_urls": true,
+  "observability": { "enabled": true }
+  // Do NOT add these until gryskll.com's DNS is on Cloudflare (DNS-MIGRATION.md, step 6).
+  // Adding them earlier fails the deploy, because Cloudflare can't attach a domain it doesn't run.
+  // "routes": [
+  //   { "pattern": "gryskll.com", "custom_domain": true },
+  //   { "pattern": "www.gryskll.com", "custom_domain": true }
+  // ]
+}
