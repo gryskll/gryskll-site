@@ -1,7 +1,10 @@
 // Site settings in one place. Change a link here and every page picks it up.
 // Anything in [brackets] is a placeholder waiting on its value.
+// The one place the site's version lives. The footer shows it (kit/gryskll-chrome.js reads it).
+window.GRYSKLL_SITE_VERSION = '0.4.0-mockup';
+
 window.GRYSKLL = {
-  version: '0.3.0-mockup',
+  version: window.GRYSKLL_SITE_VERSION,
   mockup: true, // the mint "mockup" banner is data-mockup on each page's kit script; remove it at launch.
 
   // Artwork. Each piece loads from public/img/art/ when the site has its own copy, and falls

@@ -6,9 +6,6 @@
 # /shop/p/redskll-hoodie https://gryskll.square.site/product/[redskll-hoodie] 301
 /cart /shop/ 302
 
-# The arcade has its own front page at arcade.gryskll.com.
-/arcade https://arcade.gryskll.com/ 302
-/arcade/ https://arcade.gryskll.com/ 302
 /shop/p/* https://gryskll.square.site 302
 
 # PREVIEW ONLY. These pages are still on Squarespace, waiting on a decision, and the preview sends
@@ -19,30 +16,38 @@
 /community https://www.gryskll.com/community 302
 /arcade-feedback https://www.gryskll.com/arcade-feedback 302
 
-# Arcade games. Moved games go to arcade.gryskll.com for good (301). The 302 lines are pages still on
-# Squarespace, waiting on a decision (ARCADE.md), and must change before gryskll.com moves to Cloudflare.
-/acapulco-goals https://arcade.gryskll.com/acapulco-goals/ 301
-/back-to-school-jam https://arcade.gryskll.com/back-to-school-jam/ 301
-/begga-kung-fu-1 https://arcade.gryskll.com/begga-kung-fu-1/ 301
-/begga-kung-fu-2 https://arcade.gryskll.com/begga-kung-fu-2/ 301
-/bloom-and-seek https://arcade.gryskll.com/bloom-and-seek/ 301
-/castlemania https://arcade.gryskll.com/castlemania/ 301
+# Old game pages still on Squarespace, waiting on a decision (ARCADE.md). PREVIEW ONLY, like the lines above.
+# The moved games are in the arcade block at the end, written from the arcade's catalog.json.
 /castlemania-1 https://www.gryskll.com/castlemania-1 302
 /castlemania-2 https://www.gryskll.com/castlemania-2 302
 /castlemania2 https://www.gryskll.com/castlemania2 302
 /castlemania2025 https://www.gryskll.com/castlemania2025 302
-/crate-digger https://arcade.gryskll.com/crate-digger/ 301
-/crate-queens https://arcade.gryskll.com/crate-queens/ 301
-/dodge-challengers https://arcade.gryskll.com/dodge-challengers/ 301
-/dodge-challengers-2 https://arcade.gryskll.com/dodge-challengers-2/ 301
-/dyor https://arcade.gryskll.com/dyor/ 301
-/freq-phase https://www.gryskll.com/freq-phase 302
-/ones-and-twos https://arcade.gryskll.com/ones-and-twos/ 301
-/pioneer-pack https://arcade.gryskll.com/pioneer-pack/ 301
-/return-to-sender https://arcade.gryskll.com/return-to-sender/ 301
-/root-and-rhyme https://arcade.gryskll.com/root-and-rhyme/ 301
-/second-look https://arcade.gryskll.com/second-look/ 301
-/stack-or-melt https://arcade.gryskll.com/stack-or-melt/ 301
-/the-1520-collection https://arcade.gryskll.com/the-1520-collection/ 301
-/the-beauty https://arcade.gryskll.com/the-beauty/ 301
 /arcadev1 https://www.gryskll.com/arcadev1 302
+
+# Old gryskll.com game pages that live at arcade.gryskll.com but have no oldPath in its catalog.json yet.
+# Delete each line once the catalog lists it (then the arcade block below covers it).
+/freq-phase https://arcade.gryskll.com/freq-phase/ 301
+/dodge-challengers-2 https://arcade.gryskll.com/dodge-challengers-2/ 301
+/pioneer-pack https://arcade.gryskll.com/pioneer-pack/ 301
+/back-to-school-jam https://arcade.gryskll.com/back-to-school-jam/ 301
+/crate-queens https://arcade.gryskll.com/crate-queens/ 301
+
+# >>> arcade (written by scripts/arcade-redirects.py, do not edit by hand)
+/arcade https://arcade.gryskll.com/ 301
+/arcade/ https://arcade.gryskll.com/ 301
+/acapulco-goals https://arcade.gryskll.com/acapulco-goals/ 301
+/dyor https://arcade.gryskll.com/dyor/ 301
+/crate-digger https://arcade.gryskll.com/crate-digger/ 301
+/second-look https://arcade.gryskll.com/second-look/ 301
+/return-to-sender https://arcade.gryskll.com/return-to-sender/ 301
+/begga-kung-fu-1 https://arcade.gryskll.com/begga-kung-fu-1/ 301
+/begga-kung-fu-2 https://arcade.gryskll.com/begga-kung-fu-2/ 301
+/castlemania https://arcade.gryskll.com/castlemania/ 301
+/dodge-challengers https://arcade.gryskll.com/dodge-challengers/ 301
+/the-beauty https://arcade.gryskll.com/the-beauty/ 301
+/the-1520-collection https://arcade.gryskll.com/the-1520-collection/ 301
+/root-and-rhyme https://arcade.gryskll.com/root-and-rhyme/ 301
+/ones-and-twos https://arcade.gryskll.com/ones-and-twos/ 301
+/stack-or-melt https://arcade.gryskll.com/stack-or-melt/ 301
+/bloom-and-seek https://arcade.gryskll.com/bloom-and-seek/ 301
+# <<< arcade

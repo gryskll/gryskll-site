@@ -1,4 +1,4 @@
-/* GRYSKLL kit v1.0.0: the header, nav, Join the Crewmunity band, footer and the Listen on
+/* GRYSKLL kit v1.1.0: the header, nav, Join the Crewmunity band, footer and the Listen on
    GRYSKLL Decks button, shared by gryskll.com and arcade.gryskll.com.
    The site owns this file (gryskll/gryskll-site, public/kit/). The arcade keeps a copy.
 
@@ -12,7 +12,8 @@
      data-site-base="https://www.gryskll.com"  where nav links go. Leave it off on gryskll.com itself.
      data-listen="off"                         no Listen button (game pages, which play their own music)
      data-mockup="true"                        the mint preview banner (site only, until launch)
-     data-version="0.3.0"                      shown in the footer
+     data-version="0.3.0"                      shown in the footer. Or leave it off and set
+                                               window.GRYSKLL_SITE_VERSION in the site's one version file.
 
    The header draws the moment this script runs, so put it straight after the placeholder:
    no flash of a missing or different header. */
@@ -47,7 +48,7 @@
     ['TikTok', 'https://tiktok.com/@gryskllthecrew'],
     ['X', 'https://x.com/GRYSKLL']
   ];
-  window.GRYSKLL_KIT = { version: '1.0.0', nav: NAV, socials: SOCIALS, at: at };
+  window.GRYSKLL_KIT = { version: '1.1.0', nav: NAV, socials: SOCIALS, at: at };
 
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var make = function (html) { var t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
@@ -86,7 +87,7 @@
   function drawFoot() {
     var foot = document.getElementById('site-foot');
     if (!foot) return;
-    var v = opt('version');
+    var v = opt('version') || window.GRYSKLL_SITE_VERSION;
     foot.replaceWith(make(
       '<div>' +
         '<section class="gk-join"><div class="gk-wrap">' +
