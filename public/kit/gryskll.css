@@ -96,6 +96,8 @@
 #wgry-listen[data-skin=grydient]{background:#5B5E63 url(https://decks.gryskll.com/img/skin-grydient.jpg) center/200px;border-color:#3a3c40;text-shadow:0 1px 2px #000}
 #wgry-listen[data-skin=atd]{background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),#000 url(https://decks.gryskll.com/img/skin-atd.jpg) center/200px;border-color:#fff;text-shadow:0 0 3px #000,0 0 6px #000}
 #wgry-listen[data-skin=atdwhite]{background:linear-gradient(rgba(255,255,255,.72),rgba(255,255,255,.72)),#fff url(https://decks.gryskll.com/img/skin-atd-white.jpg) center/200px;border-color:#000;color:#000;text-shadow:0 0 3px #fff,0 0 6px #fff}
+/* Room under the footer so the Listen button never covers the last line of a page */
+body:has(#wgry-listen) .gk-foot { padding-bottom: 100px; }
 #wgry-listen.on{background:#16161a;border-color:#C2E9FF;color:#C2E9FF;text-shadow:none}
 
 
