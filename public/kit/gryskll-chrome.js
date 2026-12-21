@@ -51,10 +51,10 @@
   // Tips: Square Payment Links, one per amount. A link left empty hides that button, and with no
   // links at all the tip row never shows. CASHTAG shows under them once it's a Cash App for Business account.
   var TIPS = [
-    { label: '$5', url: '' },
-    { label: '$10', url: '' },
-    { label: '$25', url: '' },
-    { label: 'Other amount', url: '' }
+    { label: '$5', url: 'https://square.link/u/oT7hzyC1' },
+    { label: '$10', url: 'https://square.link/u/da5FxXz7' },
+    { label: '$25', url: 'https://square.link/u/gGXsBEdi' },
+    { label: 'Other amount', url: 'https://square.link/u/1nro7Np4' }
   ];
   var CASHTAG = '';
   // What tips go toward right now. One line, changed here when the project changes.
