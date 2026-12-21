@@ -1,4 +1,4 @@
-/* GRYSKLL kit v1.1.0: the look shared by gryskll.com and arcade.gryskll.com.
+/* GRYSKLL kit v1.2.0: the look shared by gryskll.com and arcade.gryskll.com.
    The site owns this file (gryskll/gryskll-site, public/kit/). The arcade keeps a copy in its own
    public/kit/ and replaces it whenever the version number above changes.
 
@@ -97,5 +97,19 @@
 #wgry-listen[data-skin=atd]{background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),#000 url(https://decks.gryskll.com/img/skin-atd.jpg) center/200px;border-color:#fff;text-shadow:0 0 3px #000,0 0 6px #000}
 #wgry-listen[data-skin=atdwhite]{background:linear-gradient(rgba(255,255,255,.72),rgba(255,255,255,.72)),#fff url(https://decks.gryskll.com/img/skin-atd-white.jpg) center/200px;border-color:#000;color:#000;text-shadow:0 0 3px #fff,0 0 6px #fff}
 #wgry-listen.on{background:#16161a;border-color:#C2E9FF;color:#C2E9FF;text-shadow:none}
+
+
+/* Proceeds Push Projects strip (kit/gryskll-chrome.js, data-gk-push) */
+.gk-push { display: grid; gap: 22px; padding: 26px 0; border-top: 1px solid var(--gk-line); font-family: var(--gk-font-body); color: var(--gk-white); }
+@media (min-width: 760px) { .gk-push:has(.gk-push-tip) { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 40px; } }
+.gk-push p { margin: 0 0 12px; }
+.gk-push-k { font: 700 12px/1 var(--gk-font-head); letter-spacing: .14em; text-transform: uppercase; color: var(--gk-mint); }
+.gk-push-share { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; align-content: start; }
+.gk-push-share .gk-push-k { flex-basis: 100%; margin: 0; }
+.gk-push-note { font-size: 14px; color: var(--gk-muted); }
+.gk-push-tip p { color: var(--gk-muted); max-width: 560px; }
+.gk-push-tip .gk-row { gap: 10px; margin: 4px 0 10px; }
+.gk-push-cash { font-size: 14px; }
+.gk-push-later { background: none; border: 0; padding: 6px 0; color: var(--gk-muted); font: 500 14px var(--gk-font-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) { .gk-btn { transition: none; } }

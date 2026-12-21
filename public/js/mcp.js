@@ -1,9 +1,9 @@
-// MCP page: tip buttons open the matching Square Payment Link from config.js.
+// MCP page: the tip box uses the kit's tip links (kit/gryskll-chrome.js), the same ones as every
+// Proceeds Push Projects strip. Until the links exist, the box says so instead of pretending.
 (function () {
-  const tips = window.GRYSKLL.tips;
-  document.querySelectorAll('#tips [data-tip]').forEach(a => {
-    const link = tips[a.dataset.tip];
-    if (link && !link.startsWith('[')) a.href = link;
-    else a.addEventListener('click', e => { e.preventDefault(); a.closest('.tipbox').querySelector('p').textContent = 'Mockup: the Square payment links for tips are not set up yet.'; });
-  });
+  const box = document.getElementById('tips');
+  if (!box) return;
+  const tips = (window.GRYSKLL_KIT && window.GRYSKLL_KIT.tips || []).filter(t => t.url);
+  if (!tips.length) { box.innerHTML = '<p style="margin:0">Tip links are on the way.</p>'; return; }
+  box.innerHTML = tips.map(t => `<a href="${t.url}" target="_blank" rel="noopener">${t.label}</a>`).join('');
 })();
