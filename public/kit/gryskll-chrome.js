@@ -1,4 +1,4 @@
-/* GRYSKLL kit v1.1.0: the header, nav, Join the Crewmunity band, footer and the Listen on
+/* GRYSKLL kit v1.2.0: the header, nav, Join the Crewmunity band, footer and the Listen on
    GRYSKLL Decks button, shared by gryskll.com and arcade.gryskll.com.
    The site owns this file (gryskll/gryskll-site, public/kit/). The arcade keeps a copy.
 
@@ -48,7 +48,19 @@
     ['TikTok', 'https://tiktok.com/@gryskllthecrew'],
     ['X', 'https://x.com/GRYSKLL']
   ];
-  window.GRYSKLL_KIT = { version: '1.1.0', nav: NAV, socials: SOCIALS, at: at };
+  // Tips: Square Payment Links, one per amount. A link left empty hides that button, and with no
+  // links at all the tip row never shows. CASHTAG shows under them once it's a Cash App for Business account.
+  var TIPS = [
+    { label: '$5', url: 'https://square.link/u/oT7hzyC1' },
+    { label: '$10', url: 'https://square.link/u/da5FxXz7' },
+    { label: '$25', url: 'https://square.link/u/gGXsBEdi' },
+    { label: 'Other amount', url: 'https://square.link/u/1nro7Np4' }
+  ];
+  var CASHTAG = '';
+  // What tips go toward right now. One line, changed here when the project changes.
+  var PUSHING = 'Right now that\'s getting McCain Chose Palin heard.';
+
+  window.GRYSKLL_KIT = { version: '1.2.0', nav: NAV, socials: SOCIALS, at: at, tips: TIPS, cashtag: CASHTAG, pushing: PUSHING };
 
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var make = function (html) { var t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
@@ -137,7 +149,56 @@
     w.focus();
   };
 
+
+  /* Proceeds Push Projects: share first, tip second, only at the end of something.
+     Put <div data-gk-push></div> where a page, episode, song or game ends. Options as attributes:
+       data-share-title, data-share-text   what the share sheet says (default: the page title)
+       data-share-url                      what gets shared (default: this page)
+       data-tip="off"                      share only, never a tip line (kids' games, GradeSKLL)
+     The tip line shows at most once per visit to this site, and Not now hides it for 30 days.
+     Sites are separate to the browser, so the site, Decks and the arcade each keep their own count. */
+  var TIP_SEEN = 'gryskllTipShown', TIP_SNOOZE = 'gryskllTipSnooze';
+  var store = function (kind, k, v) { try { var s = window[kind]; if (v === undefined) return s.getItem(k); s.setItem(k, v); } catch (e) { return null; } };
+  function tipAllowed() {
+    if (!TIPS.some(function (t) { return t.url; })) return false;
+    if (store('sessionStorage', TIP_SEEN)) return false;
+    var until = +store('localStorage', TIP_SNOOZE) || 0;
+    return Date.now() > until;
+  }
+  function drawPush(el) {
+    if (el.getAttribute('data-gk-drawn')) return;
+    el.setAttribute('data-gk-drawn', '1');
+    var title = el.getAttribute('data-share-title') || document.title.split(' · ')[0];
+    var text = el.getAttribute('data-share-text') || '';
+    var url = el.getAttribute('data-share-url') || location.href.split('#')[0];
+    var tip = el.getAttribute('data-tip') !== 'off' && tipAllowed();
+    if (tip) store('sessionStorage', TIP_SEEN, '1');
+    el.classList.add('gk-push');
+    el.innerHTML =
+      '<div class="gk-push-share"><p class="gk-push-k">Pass it on</p>' +
+      '<button class="gk-btn gk-small" type="button" data-gk-share>Share</button><span class="gk-push-note" aria-live="polite"></span></div>' +
+      (tip ? '<div class="gk-push-tip"><p class="gk-push-k">Proceeds Push Projects</p>' +
+        '<p>Every song and game here is made by volunteers. Tips push the next project. ' + esc(PUSHING) + '</p>' +
+        '<div class="gk-row">' + TIPS.filter(function (t) { return t.url; }).map(function (t) { return '<a class="gk-btn gk-small gk-solid" href="' + esc(t.url) + '" target="_blank" rel="noopener">Tip ' + esc(t.label) + '</a>'; }).join('') + '</div>' +
+        (CASHTAG ? '<p class="gk-push-cash">or Cash App ' + esc(CASHTAG) + '</p>' : '') +
+        '<button class="gk-push-later" type="button" data-gk-later>Not now</button></div>' : '');
+    var note = el.querySelector('.gk-push-note');
+    el.querySelector('[data-gk-share]').addEventListener('click', function () {
+      var data = { title: title, text: text, url: url };
+      if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+      var done = function () { note.textContent = 'Link copied'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { note.textContent = url; });
+      else note.textContent = url;
+    });
+    var later = el.querySelector('[data-gk-later]');
+    if (later) later.addEventListener('click', function () {
+      store('localStorage', TIP_SNOOZE, String(Date.now() + 30 * 864e5));
+      var t = el.querySelector('.gk-push-tip'); t.innerHTML = '<p class="gk-push-k">Got it</p><p>No more tip reminders on this device for 30 days.</p>';
+    });
+  }
+  window.GRYSKLL_push = drawPush;
+
   drawHead();
-  var rest = function () { drawFoot(); drawListen(); };
+  var rest = function () { drawFoot(); drawListen(); document.querySelectorAll('[data-gk-push]').forEach(drawPush); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', rest); else rest();
 })();

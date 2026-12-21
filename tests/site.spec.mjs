@@ -39,7 +39,7 @@ for (const [label, opts] of [['phone', devices['iPhone 13']], ['desktop', { view
     await page.goto(base + p);
     await page.waitForLoadState('networkidle');
     ok(await page.locator('.gk-head').count() === 1 && await page.locator('.gk-foot').count() === 1 && await page.locator('.gk-join').count() === 1, `${label} ${p} header, Crewmunity band and footer`);
-    ok(await page.locator('#wgry-listen').count() === 1, `${label} ${p} Listen on GRYSKLL Decks button`);
+    ok(await page.locator('#wgry-listen').count() === (p === '/decks/' ? 0 : 1), `${label} ${p} Listen on GRYSKLL Decks button (none on the Decks page itself)`);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
     ok(!overflow, `${label} ${p} no sideways scroll`);
   }

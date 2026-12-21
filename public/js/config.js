@@ -16,8 +16,7 @@ window.GRYSKLL = {
   // The Square Online store. Free plan address until a paid plan lets shop.gryskll.com point there.
   storeBase: 'https://gryskll.square.site',
 
-  // Square Payment Links for Push the Project tips (no monthly fee). [create in Square Dashboard]
-  tips: { 10: '[Square payment link $10]', 25: '[Square payment link $25]', 50: '[Square payment link $50]', 150: '[Square payment link $150]', custom: '[Square payment link, custom amount]' },
+  // Tip links live in kit/gryskll-chrome.js (TIPS), shared by the site, Decks and the arcade.
 
   // The arcade and its list of games live at arcade.gryskll.com (gryskll/gryskll-arcade).
   arcade: 'https://arcade.gryskll.com/',
