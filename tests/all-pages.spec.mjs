@@ -5,10 +5,12 @@ import { createServer } from 'node:http';
 import { readFile, stat, readdir } from 'node:fs/promises';
 import { join, extname, relative } from 'node:path';
 const ROOT = new URL('../public/', import.meta.url).pathname;
+// The security headers the site ships with, so a page that breaks under them fails here too.
+const CSP = /Content-Security-Policy: (.+)/.exec(await readFile(join(ROOT, '_headers'), 'utf8'))[1];
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif' };
 const server = createServer(async (req, res) => {
   let p = join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname));
-  try { if ((await stat(p)).isDirectory()) p = join(p, 'index.html'); res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream' }); res.end(await readFile(p)); }
+  try { if ((await stat(p)).isDirectory()) p = join(p, 'index.html'); res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream', 'content-security-policy': CSP }); res.end(await readFile(p)); }
   catch { res.writeHead(404, { 'content-type': 'text/html' }); res.end(await readFile(join(ROOT, '404.html'))); }
 }).listen(0);
 const base = `http://localhost:${server.address().port}`;

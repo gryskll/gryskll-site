@@ -85,7 +85,7 @@ h3 { font-size: clamp(20px, 2vw, 26px); }
 
 /* The MCP cover, drawn: dark red square, tiny bracket title */
 .cover-mcp { aspect-ratio: 1; background: var(--red); display: grid; place-items: center; box-shadow: 0 30px 60px rgba(0,0,0,.35); }
-.band.red .cover-mcp { background: var(--red-deep); }
+.band.red .cover-mcp { background: var(--red); border: 2px solid var(--mint); }
 .cover-mcp span { font: 400 clamp(11px, 1.2vw, 14px) var(--font-mono); color: #f1e6e6; }
 .cover-mcp b { font-weight: 700; }
 
@@ -289,3 +289,16 @@ h3 { font-size: clamp(20px, 2vw, 26px); }
 .lv-ep strong { font: 600 17px/1.3 var(--font-head); }
 .lv-date { font: 400 14px var(--font-mono); color: var(--muted); }
 .band.black { background: var(--black); }
+
+/* Newer and older episode links on The Show */
+.ep-pager { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+.ep-pager .btn { white-space: normal; text-align: left; max-width: 100%; }
+
+/* Cookie bar (js/analytics.js) */
+#gk-cookies { position: fixed; inset: auto 0 0; z-index: 10000; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: center; padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); background: #fff; color: #111; font-size: 15px; box-shadow: 0 -6px 24px rgba(0,0,0,.35); }
+#gk-cookies p { margin: 0; max-width: 60ch; } #gk-cookies a { color: #8F0707; } #gk-cookies div { display: flex; gap: 10px; }
+#gk-cookies button { min-height: 44px; padding: 0 20px; border: 2px solid #8F0707; background: #fff; color: #8F0707; font: 700 15px Inter, sans-serif; cursor: pointer; }
+.gk-cookie-set { background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; min-height: 44px; }
+.btn.small { line-height: 1.35; }
+.ep-pager .btn { padding: 12px 18px; height: auto; min-height: 44px; }
+.cover-mcp { text-decoration: none; } .cover-mcp b { color: var(--mint); }

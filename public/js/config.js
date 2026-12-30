@@ -1,7 +1,7 @@
 // Site settings in one place. Change a link here and every page picks it up.
 // Anything in [brackets] is a placeholder waiting on its value.
 // The one place the site's version lives. The footer shows it (kit/gryskll-chrome.js reads it).
-window.GRYSKLL_SITE_VERSION = '0.4.0-mockup';
+window.GRYSKLL_SITE_VERSION = '0.5.0-mockup';
 
 window.GRYSKLL = {
   version: window.GRYSKLL_SITE_VERSION,
@@ -13,8 +13,18 @@ window.GRYSKLL = {
   localArt: false,
   artBase: 'https://images.squarespace-cdn.com/content/v1/616f2871c498bc464cb4170d/',
 
-  // The Square Online store. Free plan address until a paid plan lets shop.gryskll.com point there.
-  storeBase: 'https://gryskll.square.site',
+  // The shop. It stays on Squarespace for now (SHOP.md). Until the switch that's www.gryskll.com;
+  // scripts/launch.py changes it to https://shop.gryskll.com. No slash at the end.
+  storeBase: 'https://www.gryskll.com',
+
+  // Analytics (ANALYTICS.md). An empty id is off. Cloudflare's counter uses no cookies and always runs;
+  // the Google and Meta tags wait for a yes on the cookie bar, as on the live site.
+  analytics: {
+    cloudflare: '',               // Web Analytics token, from Cloudflare
+    ga4: '',                      // Google Analytics 4, G-XXXXXXXXXX
+    googleAds: 'AW-16693305187',  // already on the live site
+    metaPixel: '3450311228596713' // already on the live site
+  },
 
   // Tip links live in kit/gryskll-chrome.js (TIPS), shared by the site, Decks and the arcade.
 
