@@ -6,12 +6,15 @@
 [hidden] { display: none !important; }
 html { scroll-padding-top: 84px; }
 html, body { margin: 0; }
-body { background: var(--navy); color: var(--white); font: 17px/1.6 var(--font-body); min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip; }
+body { background: var(--navy); color: var(--white); font: 300 16px/1.55 var(--font-body); letter-spacing: .03em; min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip; }
 main { flex: 1; }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 p { margin: 0 0 16px; }
-.wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+b, strong { font-weight: 700; }
+.gk-nav > a, .gk-nav summary, .gk-nav details a { font: 300 16px/1 var(--font-body); letter-spacing: .05em; }
+.gk-nav .gk-chip { font-weight: 600; }
+.wrap { width: 100%; max-width: 1273px; margin: 0 auto; padding: 0 24px; }
 .narrow { max-width: 640px; margin: 0 auto; }
 .center { text-align: center; }
 .center .btn-row { justify-content: center; }
@@ -20,7 +23,7 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: 700; line-height: 1.08;
 h1 { font-size: clamp(38px, 5.6vw, 64px); }
 h2 { font-size: clamp(30px, 3.6vw, 44px); }
 h3 { font-size: clamp(20px, 2vw, 26px); }
-.wide { font-family: var(--font-wide); font-stretch: 125%; font-weight: 700; letter-spacing: 0; }
+.wide { font-family: var(--font-wide); font-stretch: 125%; font-weight: 600; letter-spacing: 0; }
 
 /* Labels: small caps over headings, like THE MCP LISTENING STUDY and GRYSKLL PRESENTS */
 .kicker { font: 700 12px/1 var(--font-head); letter-spacing: .14em; text-transform: uppercase; margin: 0 0 14px; }
@@ -28,7 +31,7 @@ h3 { font-size: clamp(20px, 2vw, 26px); }
 .bracket { font-family: var(--font-mono); font-weight: 400; letter-spacing: 0; }
 .bracket b { color: var(--mint); font-weight: 700; }
 .mono { font-family: var(--font-mono); }
-.muted { color: var(--muted); }
+.muted { color: #f3f1ea; }
 .lede { font-size: clamp(18px, 1.8vw, 21px); }
 
 /* Buttons: square, caps, tracked, like the live site */
@@ -71,7 +74,7 @@ h3 { font-size: clamp(20px, 2vw, 26px); }
     radial-gradient(1.5px 1.5px at 22% 48%, #ffffff99 50%, transparent 51%),
     radial-gradient(1.5px 1.5px at 67% 8%, #ffffff99 50%, transparent 51%);
   background-size: 420px 420px; }
-.sky::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--sky-art, none) center / cover no-repeat; opacity: .95; }
+.sky::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#0000, #0000), var(--sky-art, none) center / cover no-repeat; opacity: .95; }
 
 /* Hero (home and MCP) */
 .hero { padding: clamp(56px, 7vw, 92px) 0; }
@@ -162,10 +165,10 @@ h3 { font-size: clamp(20px, 2vw, 26px); }
 .strip-btn.prev { left: 8px; } .strip-btn.next { right: 8px; }
 
 /* Arcade cabinet teaser, like the home page */
-.cabinet { max-width: 1060px; margin: 0 auto; background: var(--night); border: 3px solid #2b2752; box-shadow: 0 0 0 6px #0a0918; padding: 46px 28px 34px; text-align: center; position: relative; }
+.cabinet { max-width: 1096px; margin: 0 auto; background: var(--night); border: 3px solid #2b2752; box-shadow: 0 0 0 6px #0a0918; padding: 46px 28px 34px; text-align: center; position: relative; }
 .cabinet::before { content: ""; position: absolute; top: 12px; left: 22px; right: 22px; height: 6px; background: radial-gradient(circle, #f5e6c8 2px, transparent 3px) 0 0 / 24px 6px repeat-x; opacity: .8; }
 .pixel { font-family: var(--font-pixel); font-weight: 400; letter-spacing: 0; color: var(--a-cream); }
-.cabinet h2 { font-size: clamp(22px, 4.6vw, 52px); line-height: 1.2; text-shadow: 4px 4px 0 var(--red); margin: 18px 0; }
+.cabinet h2 { font-size: clamp(22px, 4.6vw, 60px); line-height: 1.2; text-shadow: 4px 4px 0 var(--red); margin: 18px 0; }
 .chip-new { display: inline-block; font: 400 10px var(--font-pixel); background: var(--a-yellow); color: var(--ink); padding: 7px 9px; }
 .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 760px; margin: 22px auto; }
 .chips a, .chips span { font: 400 10px/1 var(--font-pixel); color: var(--ink); padding: 12px 12px; text-decoration: none; display: inline-flex; gap: 8px; align-items: center; }

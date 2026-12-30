@@ -3,8 +3,12 @@
    Taken from the live gryskll.com home and /mcp pages, and the McCain Chose Palin brand sheet.
 
    Fonts on the live site that are paid Adobe fonts have free stand-ins here:
-   obviously-wide -> Archivo (expanded width), aktiv-grotesk -> Space Grotesk. */
+   obviously-wide -> Archivo (expanded width), aktiv-grotesk -> Inter, in its light weight. */
 :root {
+  /* Measured on the live site: content 1225px wide at a 1512px window, and light body text. */
+  --gk-wrap: 1273px;
+  --gk-font-body: 'Inter', system-ui, sans-serif;
+
   /* McCain Chose Palin brand sheet */
   --red: var(--gk-red);          /* Red. Primary. Background. */
   --red-deep: var(--gk-red-deep);
