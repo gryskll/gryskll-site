@@ -1,150 +1,996 @@
 {
-  "_readme": "One entry per collectible. 'squarePath' is the product's path on the Square Online store (the part after storeBase in js/config.js); copy it from the product page once Yani has created the item. 'art' is the photo's path on the image host (same as catalog.json); without it the card shows the RedSKLL mark. Prices are placeholders until they come from Square. 'status': available, limited, coming, sold-out.",
-  "collections": [
-    {
-      "id": "mcp",
-      "label": "McCain Chose Palin"
-    },
-    {
-      "id": "outerwear",
-      "label": "Hoodies"
-    },
-    {
-      "id": "tees",
-      "label": "Collectible Tees"
-    },
-    {
-      "id": "summer-soulstice",
-      "label": "Summer Soulstice"
-    },
-    {
-      "id": "headwear",
-      "label": "SKLL Caps & GRYSKLLies"
-    },
-    {
-      "id": "mugs",
-      "label": "Mean Mugs"
-    },
-    {
-      "id": "capsules",
-      "label": "CSTL Capsules"
-    }
-  ],
-  "items": [
-    {
-      "name": "RedSKLL Hoodie",
-      "collection": "outerwear",
-      "price": "[price]",
-      "status": "limited",
-      "squarePath": "/product/[redskll-hoodie]",
-      "art": "1790041647761-M8YN61O1FEL168NK9FEK/unisex-premium-pullover-hoodie-black-front-6ab1dab35bbb9.png"
-    },
-    {
-      "name": "| human inclusion | SKLL Cap",
-      "collection": "headwear",
-      "price": "[price]",
-      "status": "limited",
-      "squarePath": "/product/[human-inclusion-cap]",
-      "art": "1790083088616-NLUGTXE6E6AX3OQ6MDA3/retro-trucker-hat-red-front-6ab27e5826abc.png"
-    },
-    {
-      "name": "We the eviL Line for Lines Hoodies",
-      "collection": "outerwear",
-      "price": "[price]",
-      "status": "limited",
-      "squarePath": "/product/[we-the-evil-hoodie]",
-      "art": "1791802719276-D55TW9TTFQZ6FS1LK1CL/unisex-premium-pullover-hoodie-team-royal-back-6accbd4f7b81a.png"
-    },
-    {
-      "name": "McCain Chose Palin 2nd Edition Collectibles",
-      "collection": "mcp",
-      "price": "[price]",
-      "status": "limited",
-      "squarePath": "/[mccain-chose-palin-collection]",
-      "note": "Shop purchases count toward the push."
-    },
-    {
-      "name": "DreamWorks Limited Edition Collectible Tee",
-      "collection": "tees",
-      "price": "[price]",
-      "status": "limited",
-      "squarePath": "/product/[dreamworks-tee]",
-      "note": "GRYSKLL Meets Tha Beggas, Issue #1"
-    },
-    {
-      "name": "Think So? Limited Edition Collectible Tee",
-      "collection": "tees",
-      "price": "[price]",
-      "status": "limited",
-      "squarePath": "/product/[think-so-tee]",
-      "note": "GRYSKLL Meets Tha Beggas, Issue #2"
-    },
-    {
-      "name": "On My ISH Drop Shadow Limited Edition Collectible Tee",
-      "collection": "tees",
-      "price": "[price]",
-      "status": "limited",
-      "squarePath": "/product/[on-my-ish-tee]",
-      "note": "ISH: Identity, Systems, Habits"
-    },
-    {
-      "name": "GRYSKLL GRYScale Limited Edition Collectible Tee",
-      "collection": "tees",
-      "price": "[price]",
-      "status": "limited",
-      "squarePath": "/product/[gryscale-tee]"
-    },
-    {
-      "name": "The Beauty Limited Edition Collectible Tee",
-      "collection": "summer-soulstice",
-      "price": "[price]",
-      "status": "limited",
-      "squarePath": "/product/[the-beauty-tee]"
-    },
-    {
-      "name": "Better Moves \"On My Ish\" Limited 1st Edition Collectible Tee",
-      "collection": "summer-soulstice",
-      "price": "[price]",
-      "status": "limited",
-      "squarePath": "/product/[better-moves-tee]"
-    },
-    {
-      "name": "I'll Forget a Whole MFer Limited Edition Collectible Tee",
-      "collection": "summer-soulstice",
-      "price": "[price]",
-      "status": "limited",
-      "squarePath": "/product/[whole-mfer-tee]"
-    },
-    {
-      "name": "B-Side SKLL Cap",
-      "collection": "headwear",
-      "price": "[price]",
-      "status": "available",
-      "squarePath": "/product/[b-side-skll-cap]",
-      "note": "Snapback"
-    },
-    {
-      "name": "GRYSKLLie",
-      "collection": "headwear",
-      "price": "[price]",
-      "status": "available",
-      "squarePath": "/product/[gryskllie]",
-      "note": "Winter skully"
-    },
-    {
-      "name": "GRYSKLL Mean Mug",
-      "collection": "mugs",
-      "price": "[price]",
-      "status": "available",
-      "squarePath": "/product/[mean-mug]"
-    },
-    {
-      "name": "CSTL Capsule: WGRY Volume 2",
-      "collection": "capsules",
-      "price": "[price]",
-      "status": "coming",
-      "squarePath": "",
-      "note": "Gift box with a cassette inside. Arrives with WGRY Volume 2."
-    }
-  ]
+ "_readme": "Written by tools/shop-import.py from the live Squarespace shop. Do not edit by hand: change the item in Squarespace, then run the script again.",
+ "collections": [
+  {
+   "id": "mcp",
+   "label": "McCain Chose Palin"
+  },
+  {
+   "id": "omi",
+   "label": "OMi"
+  },
+  {
+   "id": "begga-temple",
+   "label": "Begga Temple"
+  },
+  {
+   "id": "we-the-evil",
+   "label": "We the eviL"
+  },
+  {
+   "id": "line-for-lines",
+   "label": "Line for Lines"
+  },
+  {
+   "id": "colors-of-gryskll",
+   "label": "Colors of GRYSKLL"
+  },
+  {
+   "id": "hats",
+   "label": "SKLL Caps & GRYSKLLies"
+  },
+  {
+   "id": "hoodies",
+   "label": "Hoodies"
+  },
+  {
+   "id": "tees",
+   "label": "Tees"
+  },
+  {
+   "id": "long-sleeved-tees",
+   "label": "Long Sleeve Tees"
+  },
+  {
+   "id": "mugs",
+   "label": "Mean Mugs"
+  },
+  {
+   "id": "music",
+   "label": "Music"
+  }
+ ],
+ "items": [
+  {
+   "name": "Begga Kung Fu Temple 3710",
+   "collections": [
+    "begga-temple",
+    "hoodies"
+   ],
+   "price": "$59.99",
+   "art": "1795870503626-VJGC500D4NY1CZF9418J/unisex-premium-pullover-hoodie-team-gold-front-6b0acedf30bff.png",
+   "path": "/shop/p/begga-kung-fu-temple-3710",
+   "status": "available"
+  },
+  {
+   "name": "Begga Temple Badge",
+   "collections": [
+    "begga-temple",
+    "hoodies"
+   ],
+   "price": "$59.99",
+   "art": "1795870907529-WXU71GFWGEAZKZ1M7GE9/unisex-premium-pullover-hoodie-charcoal-heather-front-6b0ad0ad65a73.png",
+   "path": "/shop/p/begga-temple-badge",
+   "status": "available"
+  },
+  {
+   "name": "Creamsoda Temple 3710",
+   "collections": [
+    "begga-temple",
+    "hoodies"
+   ],
+   "price": "$59.99",
+   "art": "1795870548613-J948G493UGIRARW9O6R2/unisex-premium-pullover-hoodie-team-royal-front-6b0acf1f71301.png",
+   "path": "/shop/p/creamsoda-temple-3710",
+   "status": "available"
+  },
+  {
+   "name": "A Tension Deficit Hoodie",
+   "collections": [
+    "hoodies"
+   ],
+   "price": "$64.99",
+   "art": "1791911732577-0APA6S9XJRS9YTXI4B91/all-over-print-recycled-unisex-hoodie-white-left-front-6ace6721385ca.png",
+   "path": "/shop/p/a-tension-deficit-aop-hoodie-copy",
+   "status": "available"
+  },
+  {
+   "name": "Super Human Cabbage Hoodie",
+   "collections": [
+    "hoodies",
+    "line-for-lines",
+    "mcp"
+   ],
+   "price": "$59.99",
+   "art": "1796657824780-UI8D8CCPNJ23BKPI2FEZ/unisex-premium-pullover-hoodie-purple-front-6b16d292c24d1.png",
+   "path": "/shop/p/super-human-cabbage-hoodie-1",
+   "status": "available"
+  },
+  {
+   "name": "Unisex Sweatshirt",
+   "collections": [],
+   "price": "$54.99",
+   "art": "1793704862681-TEVXIYI4FVOJJZ8LUV1F/all-over-print-recycled-unisex-sweatshirt-white-left-front-6ae9c39074b9b.png",
+   "path": "/shop/p/unisex-sweatshirt",
+   "status": "available"
+  },
+  {
+   "name": "redSKLL Hoodie",
+   "collections": [
+    "colors-of-gryskll",
+    "hoodies",
+    "mcp"
+   ],
+   "price": "$59.99",
+   "art": "1791934436541-XFW93F43Z8GWHETFWHXI/unisex-premium-pullover-hoodie-black-back-6acebfd395994.png",
+   "path": "/shop/p/redskll-hoodie",
+   "status": "available"
+  },
+  {
+   "name": "Dodge Challengers",
+   "collections": [
+    "music"
+   ],
+   "price": "$1",
+   "art": "619ab48f-31e5-43ee-bed9-c0244fd306a3/Dodge+Challengers+Cover+Art+Candidate+3000+x+3000.png",
+   "path": "/shop/p/dodge-challengers",
+   "status": "available"
+  },
+  {
+   "name": "RedSKLL Long Sleeve Tee",
+   "collections": [
+    "colors-of-gryskll",
+    "long-sleeved-tees",
+    "mcp"
+   ],
+   "price": "$33.99",
+   "art": "1790041824706-2FHFSJKWYZQMI4Q5C4EF/unisex-long-sleeve-tee-black-front-6ab1dbfb0c941.png",
+   "path": "/shop/p/redskll-long-sleeve-tee",
+   "status": "available"
+  },
+  {
+   "name": "[mccain chose palin] 2nd Edition SKLL Cap",
+   "collections": [
+    "hats",
+    "mcp"
+   ],
+   "price": "$24.99",
+   "art": "1791912043678-DBI3SX3OXHEYUZSJZPTV/retro-trucker-hat-red-front-6ace6860e0ff5.png",
+   "path": "/shop/p/trucker-cap",
+   "status": "available"
+  },
+  {
+   "name": "[mccain chose palin] 2nd Edition Long Sleeve Tee",
+   "collections": [
+    "long-sleeved-tees",
+    "mcp"
+   ],
+   "price": "$34.99",
+   "art": "1791914251797-ZJNB8C2H797Q90YHOYGF/unisex-long-sleeve-tee-red-front-6ace70fbcadbb.png",
+   "path": "/shop/p/mccain-chose-palin-2nd-edition-long-sleeve-tee",
+   "status": "available"
+  },
+  {
+   "name": "[mccain chose palin] 2nd Edition GRYSKLLy",
+   "collections": [
+    "hats",
+    "mcp"
+   ],
+   "price": "$24.99",
+   "art": "1791914331574-AMXJHQO4X7LW2SO0WT8E/cuffed-beanie-red-front-6ace714e03a8e.png",
+   "path": "/shop/p/cuffed-beanie",
+   "status": "available"
+  },
+  {
+   "name": "We the eviL Pitchfork Hoodie",
+   "collections": [
+    "hoodies",
+    "line-for-lines",
+    "mcp",
+    "we-the-evil"
+   ],
+   "price": "$59.99",
+   "art": "1791802606645-R12H30V2GP9K2C094MAN/unisex-premium-pullover-hoodie-team-royal-back-6accbcdd91d1f.png",
+   "path": "/shop/p/we-the-evil-pitchfork-hoodie",
+   "status": "available"
+  },
+  {
+   "name": "We the eviL Qthulu Hoodie",
+   "collections": [
+    "hoodies",
+    "line-for-lines",
+    "mcp",
+    "we-the-evil"
+   ],
+   "price": "$59.99",
+   "art": "1792751456827-M49B6X258J4C0KMSRTE7/unisex-premium-pullover-hoodie-black-front-6adb3757d6ca4.png",
+   "path": "/shop/p/we-the-evil-qthulu-hoodie",
+   "status": "available"
+  },
+  {
+   "name": "We the eviL 1.to.Dial Hoodie",
+   "collections": [
+    "hoodies",
+    "line-for-lines",
+    "mcp",
+    "we-the-evil"
+   ],
+   "price": "$59.99",
+   "art": "1791802719276-D55TW9TTFQZ6FS1LK1CL/unisex-premium-pullover-hoodie-team-royal-back-6accbd4f7b81a.png",
+   "path": "/shop/p/we-the-evil-1todial-hoodie",
+   "status": "available"
+  },
+  {
+   "name": "authentic intelligence Hoodie",
+   "collections": [
+    "colors-of-gryskll",
+    "hoodies",
+    "line-for-lines",
+    "mcp"
+   ],
+   "price": "$59.99",
+   "art": "7f8ea121-ca55-44b9-bb4c-267b6c67864b/unisex-premium-pullover-hoodie-adobe-back-6ab2967b48b49.png",
+   "path": "/shop/p/authentic-intelligence-hoodie",
+   "status": "available"
+  },
+  {
+   "name": "| human inclusion | Trucker Cap",
+   "collections": [
+    "colors-of-gryskll",
+    "hats"
+   ],
+   "price": "$24.99",
+   "art": "1790082997762-O8J2XQ4E377B4JS13C9V/retro-trucker-hat-rustic-orange-khaki-front-6ab27e5826aec.png",
+   "path": "/shop/p/-human-inclusion-trucker-cap-1",
+   "status": "available"
+  },
+  {
+   "name": "| human inclusion | Hoodie",
+   "collections": [
+    "colors-of-gryskll",
+    "hoodies",
+    "line-for-lines"
+   ],
+   "price": "$59.99",
+   "art": "1790082594750-E2M35W3JNIF0VKK9KFH7/unisex-premium-pullover-hoodie-sky-blue-front-6ab27e0b5eb35.png",
+   "path": "/shop/p/-human-inclusion-hoodie",
+   "status": "available"
+  },
+  {
+   "name": "Super Human Cabbage Mean Mug",
+   "collections": [
+    "colors-of-gryskll",
+    "line-for-lines",
+    "mcp",
+    "mugs"
+   ],
+   "price": "$13.50",
+   "art": "1790041778572-0XOR3TIDVV4E0F3JMKDV/white-ceramic-mug-with-color-inside-dark-green-15-oz-right-6ab1db825d8d1.png",
+   "path": "/shop/p/super-human-cabbage-mug",
+   "status": "available"
+  },
+  {
+   "name": "I'll Forget A Whole MFer Limited Edition Collectible Tee",
+   "collections": [
+    "tees"
+   ],
+   "price": "From $31.99",
+   "art": "1782086625697-PYDCUYRN4XW27NSRW6OP/unisex-staple-t-shirt-black-front-and-back-6a387bc7e4271.png",
+   "path": "/shop/p/ill-forget-a-whole-mfer-v1-unisex-t-shirt",
+   "status": "available"
+  },
+  {
+   "name": "Words Are Spells Hoodie",
+   "collections": [
+    "colors-of-gryskll",
+    "hoodies"
+   ],
+   "price": "$59.99",
+   "art": "1790041924616-1R09XZSGTWLPXOYG4ZFH/unisex-premium-pullover-hoodie-bone-front-6ab1dc689b300.png",
+   "path": "/shop/p/words-are-spells-hoodie",
+   "status": "available"
+  },
+  {
+   "name": "that ooga booga sh*t Hoodie",
+   "collections": [
+    "colors-of-gryskll",
+    "hoodies",
+    "line-for-lines",
+    "mcp"
+   ],
+   "price": "$59.99",
+   "art": "1793363677505-7MHLR6MDVTL9T75BM0V3/unisex-premium-pullover-hoodie-forest-green-front-6ae48eb93f3c0.png",
+   "path": "/shop/p/that-ooga-booga-sht-hoodie",
+   "status": "available"
+  },
+  {
+   "name": "no perfect people Hoodie",
+   "collections": [
+    "hoodies"
+   ],
+   "price": "$59.99",
+   "art": "1790042772904-SMTBFL8ORZYOHST0AN5S/unisex-premium-pullover-hoodie-adobe-front-6ab1dd8329c1f.png",
+   "path": "/shop/p/no-perfect-people-hoodie",
+   "status": "available"
+  },
+  {
+   "name": "socially selective Hoodie",
+   "collections": [
+    "colors-of-gryskll",
+    "hoodies"
+   ],
+   "price": "$59.99",
+   "art": "1790042479702-JV7YBU9XX20I2BDPYWUH/unisex-premium-pullover-hoodie-black-front-6ab1dd254ddb3.png",
+   "path": "/shop/p/socially-selective-hoodie",
+   "status": "available"
+  },
+  {
+   "name": "humans are hypocrites Hoodie",
+   "collections": [
+    "colors-of-gryskll",
+    "hoodies"
+   ],
+   "price": "$59.99",
+   "art": "1790043099910-7VWEOXAPSNV5SC0EI2YM/unisex-premium-pullover-hoodie-forest-green-front-6ab1dde9c16c4.png",
+   "path": "/shop/p/humans-are-hypocrites-hoodie",
+   "status": "available"
+  },
+  {
+   "name": "GRYSKLL, Bitch Hoodie",
+   "collections": [
+    "colors-of-gryskll",
+    "hoodies",
+    "line-for-lines"
+   ],
+   "price": "$59.99",
+   "art": "1790090773685-EIKGHADIJZYTWJRD466F/unisex-premium-pullover-hoodie-dusty-rose-front-6ab29e031c8d5.png",
+   "path": "/shop/p/gryskll-bitch-hoodie",
+   "status": "available"
+  },
+  {
+   "name": "A Tension Deficit Drawstring Bag",
+   "collections": [],
+   "price": "$24.99",
+   "art": "1791923328537-2GELTGQOF8FIKCBQBXBC/all-over-print-drawstring-bag-white-mockup-6ace947ba9b2d.png",
+   "path": "/shop/p/a-tension-deficit-drawstring-bag",
+   "status": "available"
+  },
+  {
+   "name": "GRYSKLL Bitch T-shirt",
+   "collections": [
+    "colors-of-gryskll",
+    "tees"
+   ],
+   "price": "From $31.99",
+   "art": "9fa347cf-7e0f-415d-8fbf-23e3a0f8638c/unisex-staple-t-shirt-berry-front-6a7ab24477d2e.png",
+   "path": "/shop/p/gryskll-bitch-t-shirt",
+   "status": "available"
+  },
+  {
+   "name": "The Beauty (HI Version)",
+   "collections": [
+    "music"
+   ],
+   "price": "$1",
+   "art": "db87116d-ade2-490f-9d2a-4eef1b9a1369/The+Beauty+Cover+Art.png",
+   "path": "/shop/p/the-beauty-starring-tobias-black",
+   "status": "available"
+  },
+  {
+   "name": "Imuh Jackson Black Glossy Mug",
+   "collections": [
+    "mugs"
+   ],
+   "price": "From $13.50",
+   "art": "1732472974265-RR1YMA92BV4WMBXFVZ5O/black-glossy-mug-black-15-oz-handle-on-left-6743708283238.png",
+   "path": "/shop/p/imuh-jackson-black-glossy-mug",
+   "status": "available"
+  },
+  {
+   "name": "The Beauty Limited Edition Collectible Tee",
+   "collections": [
+    "tees"
+   ],
+   "price": "$29.99",
+   "art": "1782077032730-M59CYCD01CM9VANY0VW9/unisex-staple-t-shirt-black-heather-front-6a38565af1d63.png",
+   "path": "/shop/p/the-beauty-unisex",
+   "status": "available"
+  },
+  {
+   "name": "GRYSKLL Gold Unisex Hoodie",
+   "collections": [
+    "hoodies"
+   ],
+   "price": "$59.99",
+   "art": "1790320997630-I43T35M2E1D31R4WD9TS/unisex-premium-pullover-hoodie-black-front-6ab6215998802.png",
+   "path": "/shop/p/gryskll-unisex-hoodie",
+   "status": "available"
+  },
+  {
+   "name": "feelings aren't facts Hoodie",
+   "collections": [],
+   "price": "$59.99",
+   "art": "1793333077544-WEXBMN9K4XPKMFUQZIBC/unisex-premium-pullover-hoodie-black-front-6ae41737dbd6b.png",
+   "path": "/shop/p/feelings-arent-facts-hoodie-1",
+   "status": "available"
+  },
+  {
+   "name": "GRYSKLL GRYScale 2026 Unisex Hoodie",
+   "collections": [
+    "hoodies"
+   ],
+   "price": "$59.99",
+   "art": "1767658017805-UYQK8CACH02DAII1N947/cotton-heritage-m2580-i-unisex-premium-pullover-hoodie-vintage-black-front-695c51eb48627.png",
+   "path": "/shop/p/gryskll-gryscale-2026-unisex-hoodie",
+   "status": "available"
+  },
+  {
+   "name": "Come Through",
+   "collections": [
+    "music"
+   ],
+   "price": "$1",
+   "art": "9ffedb77-a550-4884-8952-9d0bb52f31a0/Come+Through+Cover+Art.png",
+   "path": "/shop/p/come-through",
+   "status": "available"
+  },
+  {
+   "name": "Better Moves 1st Limited Edition On My ISH Collectible Tee",
+   "collections": [
+    "tees"
+   ],
+   "price": "From $29.99",
+   "art": "1782076907754-HK8U280KFGFJF2AG7VM0/unisex-staple-t-shirt-gold-front-and-back-6a3855d9ce82e.png",
+   "path": "/shop/p/better-moves-on-my-ish-1st-edition-drop-shadow-tee",
+   "status": "available"
+  },
+  {
+   "name": "At What Cost",
+   "collections": [
+    "music"
+   ],
+   "price": "$1",
+   "art": "34e522ec-5b82-469a-b27c-5ba811f946f1/At+What+Cost+Cover+Art+v+2.JPG",
+   "path": "/shop/p/at-what-cost",
+   "status": "available"
+  },
+  {
+   "name": "Acapulco Gold",
+   "collections": [
+    "music"
+   ],
+   "price": "$1",
+   "art": "137405b9-735d-4319-b25f-4f9988e68a24/Acapulco+Gold+Cover+Art+Final.png",
+   "path": "/shop/p/acapulco-gold",
+   "status": "available"
+  },
+  {
+   "name": "Two Wrongs (feat Keiko)",
+   "collections": [
+    "music"
+   ],
+   "price": "$1",
+   "art": "9ecfff41-60c1-407a-bbe5-8d1fd8d1f70b/Two+Wrongs+Cover+Art.jpeg",
+   "path": "/shop/p/two-wrongs-feat-keiko",
+   "status": "available"
+  },
+  {
+   "name": "House of Cards",
+   "collections": [
+    "music"
+   ],
+   "price": "$1",
+   "art": "7575c9e9-6131-4274-ad50-759a77eabea8/House+of+Cards+Cover+Art.jpg",
+   "path": "/shop/p/house-of-cards",
+   "status": "available"
+  },
+  {
+   "name": "DreamWorks Limited Edition Classic Comic Cover Tee",
+   "collections": [
+    "tees"
+   ],
+   "price": "$29.99",
+   "art": "1776340722692-V3G87GFOJMR4NOVRHMR8/unisex-staple-t-shirt-heather-midnight-navy-front-69e0cee026632.png",
+   "path": "/shop/p/dreamworks-limited-edition-classic-comic-cover-tee",
+   "status": "available"
+  },
+  {
+   "name": "GRYSKLL Meets Tha Beggas Issue #1: DreamWorks",
+   "collections": [
+    "music"
+   ],
+   "price": "$1",
+   "art": "5f0f9e3f-f079-48d2-b82f-649dc9279d4e/Dreamworks+Cover+Art+Final+.png",
+   "path": "/shop/p/gryskll-meets-tha-beggas-issue-1-dreamworks",
+   "status": "available"
+  },
+  {
+   "name": "DreamWorks Mug with Color Inside",
+   "collections": [
+    "mugs"
+   ],
+   "price": "$13.50",
+   "art": "1776366274211-5YZ8MP29I2ZH8B8YKE4T/white-ceramic-mug-with-color-inside-blue-11-oz-front-69e1326055e48.png",
+   "path": "/shop/p/dreamworks-mug-with-color-inside",
+   "status": "available"
+  },
+  {
+   "name": "Think So? Limited Edition Color Classic Comic Cover Tee",
+   "collections": [
+    "tees"
+   ],
+   "price": "$29.99",
+   "art": "763c7c01-0f25-4599-ab9b-ef886c726376/unisex-staple-t-shirt-burnt-orange-front-69e0d4120f2d9.png",
+   "path": "/shop/p/think-so-limited-edition-color-classic-comic-cover-tee-1",
+   "status": "available"
+  },
+  {
+   "name": "GRYSKLL Meets Tha Beggas Issue #2: Think So?",
+   "collections": [
+    "music"
+   ],
+   "price": "$1",
+   "art": "cdd40be3-6391-4e8c-89a0-92e480e634ed/Think+So+Cover+Art+Final.png",
+   "path": "/shop/p/gryskll-meets-tha-beggas-issue-2-think-so",
+   "status": "available"
+  },
+  {
+   "name": "Think So Mug with Color Inside",
+   "collections": [
+    "mugs"
+   ],
+   "price": "$13.50",
+   "art": "1776366155139-DMB8ZHYOOHZI9FC5RRF5/white-ceramic-mug-with-color-inside-blue-11-oz-front-69e1323f52c40.png",
+   "path": "/shop/p/think-so-mug-with-color-inside",
+   "status": "available"
+  },
+  {
+   "name": "GRYSKLL B Side Snapback Hat",
+   "collections": [
+    "hats"
+   ],
+   "price": "$29.99",
+   "art": "1776349959269-Q1OSRW1KVRYQO6MLCLOF/snapback-black-front-69e0f2fe38909.png",
+   "path": "/shop/p/gryskll-b-side-snapback-hat",
+   "status": "available"
+  },
+  {
+   "name": "GRYScale Unisex t-shirt",
+   "collections": [
+    "tees"
+   ],
+   "price": "$29.99",
+   "art": "1776341674258-0CQ4Q0RXOIHZUYMMY44A/unisex-staple-t-shirt-dark-grey-front-and-back-69e0d2968657f.png",
+   "path": "/shop/p/gryscale-unisex-t-shirt",
+   "status": "available"
+  },
+  {
+   "name": "GRYSKLL Old School Bucket Hat",
+   "collections": [
+    "hats"
+   ],
+   "price": "$28",
+   "art": "5dde895c-8d06-48b7-97e0-939be9573a88/bucket-hat-black-front-69e13fd50e023.png",
+   "path": "/shop/p/gryskll-old-school-bucket-hat",
+   "status": "available"
+  },
+  {
+   "name": "\"A Tension Deficit\" white gloss mug",
+   "collections": [
+    "mugs"
+   ],
+   "price": "$16.50",
+   "art": "1732381148217-XF9E5Y556RVSYOSM0WU8/white-glossy-mug-white-20-oz-handle-on-right-674209ceca53c.png",
+   "path": "/shop/p/a-tension-deficit-white-glossy-mug",
+   "status": "available"
+  },
+  {
+   "name": "GRYSKLL SiCKeR Sticker Stack - 1st Limited Collector's Edition",
+   "collections": [],
+   "price": "$39.99",
+   "art": "ef5fcc78-ab0e-4d08-902c-dc7a2d0f7f0c/1.jpg",
+   "path": "/shop/p/gryskll-sicker-sticker-stack-1st-limited-collectors-edition",
+   "status": "available"
+  },
+  {
+   "name": "GRYSKLL Outline Black Gloss Mean Mug",
+   "collections": [
+    "mugs"
+   ],
+   "price": "From $13.50",
+   "art": "1732380455148-T3IZNNLROW9EKRXL22CG/black-glossy-mug-black-15-oz-handle-on-right-67420718d3205.png",
+   "path": "/shop/p/black-glossy-mug",
+   "status": "available"
+  },
+  {
+   "name": "No Labels Remix",
+   "collections": [
+    "music"
+   ],
+   "price": "$1",
+   "art": "041fb50c-216d-4e21-ad87-60f143a683a0/No_Lables_Remix+Large+Canva.png",
+   "path": "/shop/p/no-labels-remix",
+   "status": "available"
+  },
+  {
+   "name": "No Labels Mug with Color Inside",
+   "collections": [
+    "mugs"
+   ],
+   "price": "From $13.50",
+   "art": "1732476330508-DD1TG22XRBEWGI4T1OXH/white-ceramic-mug-with-color-inside-red-11-oz-left-67437da197c7c.png",
+   "path": "/shop/p/no-labels-mug-with-color-inside",
+   "status": "available"
+  },
+  {
+   "name": "No Labels (3 Piece Suit)",
+   "collections": [
+    "music"
+   ],
+   "price": "$3",
+   "art": "43877457-beaa-45af-8bea-a644fc3bb5f6/No+Labels+Cover+Art.jpg",
+   "path": "/shop/p/no-labels-3-piece-suit",
+   "status": "available"
+  },
+  {
+   "name": "Major",
+   "collections": [
+    "music"
+   ],
+   "price": "$1",
+   "art": "394e9e5d-476b-4eda-a1df-20e43dd6421a/Major+Cover+Art.png",
+   "path": "/shop/p/major",
+   "status": "available"
+  },
+  {
+   "name": "Fly Paper (Maxi-single)",
+   "collections": [
+    "music"
+   ],
+   "price": "$3",
+   "art": "376c29ba-bdad-47dc-a520-3b510bfcc202/FlyPaper+Vocal+Cover+Art.jpg",
+   "path": "/shop/p/isdhg9taln9uxymrtqfertzhbrh1sx",
+   "status": "available"
+  },
+  {
+   "name": "Lloyd Bond (Chicago Remix)",
+   "collections": [
+    "music"
+   ],
+   "price": "$1",
+   "art": "eca954df-0f5c-4067-aab8-48c4ae3c8178/Chicago+Lloyd+Bond+Cover+Art.jpg",
+   "path": "/shop/p/lloyd-bond-chicago-remix",
+   "status": "available"
+  },
+  {
+   "name": "VEEP",
+   "collections": [
+    "music"
+   ],
+   "price": "$1",
+   "art": "fcc3a487-b9ef-451c-8a1a-2c5f2dc145c7/VEEP+Cover+Art.png",
+   "path": "/shop/p/veep",
+   "status": "available"
+  },
+  {
+   "name": "Tuck Frump",
+   "collections": [
+    "music"
+   ],
+   "price": "$1",
+   "art": "c3400052-8078-492c-bd67-8651690a69e0/Tuck+Frump+Cover+Art.jpg",
+   "path": "/shop/p/tuck-frump",
+   "status": "available"
+  },
+  {
+   "name": "GRYSKLL Black Gloss Mug",
+   "collections": [
+    "mugs"
+   ],
+   "price": "From $13.50",
+   "art": "1732382163519-72CJV34HG6YTL2Z4G9Y4/black-glossy-mug-black-11-oz-handle-on-right-67420dc4dc9b1.png",
+   "path": "/shop/p/gryskll-black-glossy-mug",
+   "status": "available"
+  },
+  {
+   "name": "Spear Rituals",
+   "collections": [
+    "music"
+   ],
+   "price": "$1",
+   "art": "39c9bc14-682d-41db-927d-1eda47ba54e0/Spear+Rituals+Cover+Art.jpg",
+   "path": "/shop/p/spear-rituals",
+   "status": "available"
+  },
+  {
+   "name": "Tuck Frump Mug with Color Inside",
+   "collections": [
+    "mugs"
+   ],
+   "price": "From $13.50",
+   "art": "1732706901663-U62OXDW5SF5AL8XA9GSA/white-ceramic-mug-with-color-inside-red-11-oz-left-674702495c995.png",
+   "path": "/shop/p/tuck-frump-mug-with-color-inside",
+   "status": "available"
+  },
+  {
+   "name": "We the eviL",
+   "collections": [
+    "music"
+   ],
+   "price": "$1",
+   "art": "f73232cd-f29f-4765-9db5-8b9f5104475a/We+the+eviL.png",
+   "path": "/shop/p/tuck-frump-jy5mj",
+   "status": "available"
+  },
+  {
+   "name": "We the eviL Mug with Color Inside",
+   "collections": [
+    "mugs"
+   ],
+   "price": "From $13.50",
+   "art": "1732475788476-IRK2OPN1JDCO4DC24U58/white-ceramic-mug-with-color-inside-red-11-oz-left-67437b834649f.png",
+   "path": "/shop/p/we-the-evil-mug-with-color-inside",
+   "status": "available"
+  },
+  {
+   "name": "DOPE",
+   "collections": [
+    "music"
+   ],
+   "price": "$1",
+   "art": "cb80ff01-295e-4e20-8e4d-3d8f237225ad/DOPE+Cover+Art.jpg",
+   "path": "/shop/p/dope",
+   "status": "available"
+  },
+  {
+   "name": "GRYSKLL Day - Single",
+   "collections": [
+    "music"
+   ],
+   "price": "$1",
+   "art": "1707749342173-C94SJV7D3FDWLTPZWOU5/GRYSKLL_Day_Cover%2B2.jpg",
+   "path": "/shop/p/gryskll-day-single",
+   "status": "available"
+  },
+  {
+   "name": "The Interlude Black Gloss Mug",
+   "collections": [
+    "mugs"
+   ],
+   "price": "From $13.50",
+   "art": "1732381024372-NW9N2UGTR8C2H3RCRQ2D/black-glossy-mug-black-11-oz-handle-on-right-67420953ba064.png",
+   "path": "/shop/p/the-interludeblack-glossy-mug",
+   "status": "available"
+  },
+  {
+   "name": "Imuh Jackson",
+   "collections": [
+    "music"
+   ],
+   "price": "$1",
+   "art": "a27ecf82-8b0f-4583-b7a8-8c8814e5d78c/Imuh+Jackson+Cover+Art.png",
+   "path": "/shop/p/imuh-jackson",
+   "status": "available"
+  },
+  {
+   "name": "Real Horrible Horror Rap (RHHR) 2 part single",
+   "collections": [
+    "music"
+   ],
+   "price": "$2",
+   "art": "c8442337-374a-4f5c-9845-0e808a7240d0/RHHR+%28Real+Horrible+Horror+Rap%29+Cover+Art.PNG",
+   "path": "/shop/p/real-horrible-horror-rap-rhhr-2-part-single",
+   "status": "available"
+  },
+  {
+   "name": "GRYSKLLy Ribbed Knit Beanie | Atlantis",
+   "collections": [
+    "hats"
+   ],
+   "price": "$19.99",
+   "art": "1793363770499-LXTPSU703BAO0S7ZUFAQ/ribbed-knit-beanie-black-front-6ae48f30ceba6.png",
+   "path": "/shop/p/grysklly-ribbed-knit-beanie-atlantis",
+   "status": "available"
+  },
+  {
+   "name": "Disorder (Deepfake)",
+   "collections": [
+    "music"
+   ],
+   "price": "$1",
+   "art": "194cbb8d-6ace-4807-9a76-a8218a0e48e8/Disorder-Deepfake-Cover-1536x1536.webp",
+   "path": "/shop/p/disorder-deepfake",
+   "status": "available"
+  },
+  {
+   "name": "artists are the vanguard Hoodie",
+   "collections": [
+    "hoodies"
+   ],
+   "price": "$59.99",
+   "art": "1793389696548-ESLGAC126GHOH223521P/unisex-premium-pullover-hoodie-black-front-6ae4f461bca30.png",
+   "path": "/shop/p/artists-are-the-vanguard-hoodie",
+   "status": "available"
+  },
+  {
+   "name": "Kung Fu Badge Begga House of Traps Hoodie",
+   "collections": [
+    "begga-temple",
+    "hoodies"
+   ],
+   "price": "$59.99",
+   "art": "1795730328495-X11F108LGN3YFKG2Z84P/unisex-premium-pullover-hoodie-team-gold-back-6b08ab788b6d2.png",
+   "path": "/shop/p/begga-kung-fu-badge",
+   "status": "available"
+  },
+  {
+   "name": "Begga House of Traps Hoodie",
+   "collections": [
+    "begga-temple",
+    "hoodies"
+   ],
+   "price": "$59.99",
+   "art": "1795730426499-77VV0E0A3VDVA2FVEMLO/unisex-premium-pullover-hoodie-oatmeal-heather-back-6b08abd26e5b8.png",
+   "path": "/shop/p/begga-kung-fu",
+   "status": "available"
+  },
+  {
+   "name": "Creamsoda Begga House of Traps Hoodie",
+   "collections": [
+    "begga-temple",
+    "hoodies"
+   ],
+   "price": "$59.99",
+   "art": "1795730509540-14959Z0U0SAVP302RK0Z/unisex-premium-pullover-hoodie-team-royal-back-6b08ac3e9afab.png",
+   "path": "/shop/p/house-of-traps-cream",
+   "status": "available"
+  },
+  {
+   "name": "Begga Temple 3710 Big Back",
+   "collections": [
+    "begga-temple",
+    "hoodies"
+   ],
+   "price": "$59.99",
+   "art": "1795870382657-INZE98YMYFAH57L1W0J0/unisex-premium-pullover-hoodie-charcoal-heather-front-6b0acea1d8089.png",
+   "path": "/shop/p/begga-temple-3710-big-back",
+   "status": "available"
+  },
+  {
+   "name": "Superhuman Cabbage Camo Hoodie",
+   "collections": [
+    "hoodies",
+    "line-for-lines"
+   ],
+   "price": "$89.99",
+   "art": "20d00c28-46cc-4af0-8229-f0ec8a7c3a61/Gray_Green_Tree_Camo_front_mockup_20261211.png",
+   "path": "/shop/p/superhuman-cabbage-camo-hoodie",
+   "status": "available"
+  },
+  {
+   "name": "CREAMSODA TEMPLE 3710 Fleece Hoodie",
+   "collections": [
+    "begga-temple",
+    "hoodies"
+   ],
+   "price": "$89.99",
+   "art": "0e877fe9-ab0a-43a0-bda8-51cc3acc140d/Black_back_mockup_20261211.png",
+   "path": "/shop/p/creamsoda-temple-3710-fleece-hoodie",
+   "status": "available"
+  },
+  {
+   "name": "OMi Mineral Wash Color Block Hoodie",
+   "collections": [
+    "hoodies",
+    "omi"
+   ],
+   "price": "$89.99",
+   "art": "ebce12f1-d32f-4a3b-b349-d07d1e9eee13/Washed_Black_with_Gray_front_mockup_20261211.png",
+   "path": "/shop/p/omi-mineral-wash-color-block-hoodie",
+   "status": "available"
+  },
+  {
+   "name": "GRYScale Fleece Hoodie",
+   "collections": [
+    "hoodies"
+   ],
+   "price": "$89.99",
+   "art": "68094470-1f97-448e-8e5e-37331d88e911/Black_back_mockup_20261211.png",
+   "path": "/shop/p/gryscale-fleece-hoodie",
+   "status": "available"
+  },
+  {
+   "name": "Gunmetal Snow Wash Fleece Hoodie",
+   "collections": [
+    "hoodies"
+   ],
+   "price": "$89.99",
+   "art": "0dd3cc26-4686-4bd5-b2a3-2aba63c352bd/Black_front_mockup_20261211.png",
+   "path": "/shop/p/gunmetal-snow-wash-fleece-hoodie",
+   "status": "available"
+  },
+  {
+   "name": "GRYscale Snow Wash Fleece Hoodie",
+   "collections": [
+    "hoodies"
+   ],
+   "price": "$89.99",
+   "art": "b608b75c-ffe0-440e-8ed6-6eaa7ec122af/Black_front_mockup_20261211.png",
+   "path": "/shop/p/gryscale-snow-wash-fleece-hoodie",
+   "status": "available"
+  },
+  {
+   "name": "Gunmetal Fleece Hoodie",
+   "collections": [
+    "hoodies"
+   ],
+   "price": "$89.99",
+   "art": "e79c9900-2409-4981-bcee-12b46ec0a23d/Black_back_mockup_20261211.png",
+   "path": "/shop/p/gunmetal-fleece-hoodie",
+   "status": "available"
+  },
+  {
+   "name": "OMi Unisex Vintage Wash Boxy Fleece Hoodie",
+   "collections": [
+    "hoodies",
+    "omi"
+   ],
+   "price": "$89.99",
+   "art": "5c4d16c3-53b6-4a50-adde-4fce14968ab7/Washed_Blue_back_mockup_20261211.png",
+   "path": "/shop/p/omi-unisex-vintage-wash-boxy-fleece-hoodie",
+   "status": "available"
+  },
+  {
+   "name": "OMi Essential Oversized Fleece Hoodie",
+   "collections": [
+    "hoodies",
+    "omi"
+   ],
+   "price": "$89.99",
+   "art": "49ba3af6-2c6f-4061-bdd9-ad0935d13588/Haze_Blue_front_mockup_20261211.png",
+   "path": "/shop/p/omi-essential-oversized-fleece-hoodie",
+   "status": "available"
+  },
+  {
+   "name": "OMi Classic Unisex Hoodie",
+   "collections": [],
+   "price": "$59.99",
+   "art": "1797348925222-LL6I0FDK1C1UZ1BU1D0X/unisex-premium-pullover-hoodie-navy-blazer-front-6b215e2f11b20.png",
+   "path": "/shop/p/unisex-hoodie",
+   "status": "available"
+  },
+  {
+   "name": "One Mind 30 Rays Begga Temple Hoodie",
+   "collections": [
+    "begga-temple",
+    "hoodies"
+   ],
+   "price": "$59.99",
+   "art": "1797964221687-DDF0YBPSDV2L3RHIPAK6/unisex-premium-pullover-hoodie-black-back-6b2ac1b1b54ec.png",
+   "path": "/shop/p/one-mind-30-rays-begga-temple-hoodie",
+   "status": "available"
+  },
+  {
+   "name": "ONE / MIND Begga Temple Hoodie",
+   "collections": [
+    "begga-temple",
+    "hoodies"
+   ],
+   "price": "$59.99",
+   "art": "1797965243016-ZR5ZFH03JE0OIMWDHUER/unisex-premium-pullover-hoodie-black-back-6b2ac5ab07e54.png",
+   "path": "/shop/p/one-mind-begga-temple-hoodie",
+   "status": "available"
+  },
+  {
+   "name": "One Mind Full Circle Begga Temple Hoodie",
+   "collections": [
+    "begga-temple",
+    "hoodies"
+   ],
+   "price": "$59.99",
+   "art": "1797965583773-2A2ZZGZIZBSOFGQ5T75Z/unisex-premium-pullover-hoodie-black-front-6b2ac703678ec.png",
+   "path": "/shop/p/one-mind-full-circle-begga-temple-hoodie",
+   "status": "available"
+  }
+ ]
 }

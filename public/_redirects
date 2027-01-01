@@ -1,28 +1,26 @@
 # Old addresses to new ones, so links from Instagram, Patreon and press keep working.
 # Format: old new status. Every live page that the new site rebuilt keeps its address and needs no line.
 
-# Shop: the cart and product pages go to the Square store. Product pages get one line each
-# once Yani has the Square addresses, for example:
-# /shop/p/redskll-hoodie https://gryskll.square.site/product/[redskll-hoodie] 301
-/cart /shop/ 302
-
-/shop/p/* https://gryskll.square.site 302
-
-# PREVIEW ONLY. These pages are still on Squarespace, waiting on a decision, and the preview sends
-# them there. Every line below must change before gryskll.com moves to Cloudflare, or it loops.
+# The shop stays on Squarespace (SHOP.md). scripts/launch.py changes www.gryskll.com to shop.gryskll.com
+# in this block at the switch. PREVIEW ONLY until then: on the live address these lines would loop.
+/cart https://www.gryskll.com/cart 302
+/shop/p/* https://www.gryskll.com/shop/p/:splat 302
 /shop/music https://www.gryskll.com/shop/music 302
-/mcp-1 https://www.gryskll.com/mcp-1 302
-/the-gryskll-saga-1 https://www.gryskll.com/the-gryskll-saga-1 302
-/community https://www.gryskll.com/community 302
-/arcade-feedback https://www.gryskll.com/arcade-feedback 302
+/shop/merch https://www.gryskll.com/shop/merch 302
+/shop/merch/* https://www.gryskll.com/shop/merch/:splat 302
 
-# Old game pages still on Squarespace, waiting on a decision (ARCADE.md). PREVIEW ONLY, like the lines above.
-# The moved games are in the arcade block at the end, written from the arcade's catalog.json.
-/castlemania-1 https://www.gryskll.com/castlemania-1 302
-/castlemania-2 https://www.gryskll.com/castlemania-2 302
-/castlemania2 https://www.gryskll.com/castlemania2 302
-/castlemania2025 https://www.gryskll.com/castlemania2025 302
-/arcadev1 https://www.gryskll.com/arcadev1 302
+# Old and duplicate pages. 302 so each one can still change. Shaah hasn't settled these (ARCADE.md).
+/home / 302
+/mcp-1 /mcp/ 302
+/the-gryskll-saga-1 /the-gryskll-saga/ 302
+/community /about/ 302
+/arcade-feedback /contact/ 302
+/arcade-old https://arcade.gryskll.com/ 302
+/arcadev1 https://arcade.gryskll.com/ 302
+/castlemania-1 https://arcade.gryskll.com/castlemania/ 302
+/castlemania-2 https://arcade.gryskll.com/castlemania/ 302
+/castlemania2 https://arcade.gryskll.com/castlemania/ 302
+/castlemania2025 https://arcade.gryskll.com/castlemania/ 302
 
 # Old gryskll.com game pages that live at arcade.gryskll.com but have no oldPath in its catalog.json yet.
 # Delete each line once the catalog lists it (then the arcade block below covers it).

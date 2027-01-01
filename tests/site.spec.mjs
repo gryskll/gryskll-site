@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 // Clicks through every page at phone and desktop size. Run with: node tests/site.spec.mjs
 // Needs Playwright (npm i -D playwright, then npx playwright install chromium).
 import { chromium, devices } from 'playwright';
@@ -6,15 +7,19 @@ import { readFile, stat } from 'node:fs/promises';
 import { join, extname } from 'node:path';
 
 const ROOT = new URL('../public/', import.meta.url).pathname;
+// The security headers the site ships with, so a page that breaks under them fails here too.
+const CSP = /Content-Security-Policy: (.+)/.exec(await readFile(join(ROOT, '_headers'), 'utf8'))[1];
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.txt': 'text/plain' };
 const server = createServer(async (req, res) => {
   let p = join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname));
-  try { if ((await stat(p)).isDirectory()) p = join(p, 'index.html'); res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream' }); res.end(await readFile(p)); }
+  try { if ((await stat(p)).isDirectory()) p = join(p, 'index.html'); res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream', 'content-security-policy': CSP }); res.end(await readFile(p)); }
   catch { res.writeHead(404, { 'content-type': 'text/html' }); res.end(await readFile(join(ROOT, '404.html'))); }
 }).listen(0);
 const base = `http://localhost:${server.address().port}`;
 
-const pages = ['/', '/mcp/', '/the-gryskll-saga/', '/decks/', '/gcu-collabs/', '/about/', '/shop/', '/services/', '/bettermoves/', '/gryspace/', '/gradeskll/', '/nope/'];
+const shopList = JSON.parse(readFileSync(new URL('../public/data/collectibles.json', import.meta.url)));
+const storeBase = /storeBase: '([^']+)'/.exec(readFileSync(new URL('../public/js/config.js', import.meta.url), 'utf8'))[1];
+const pages = ['/', '/early/', '/mcp/', '/the-gryskll-saga/', '/decks/', '/gcu-collabs/', '/about/', '/shop/', '/services/', '/bettermoves/', '/gryspace/', '/gradeskll/', '/nope/'];
 // Stand-in for arcade.gryskll.com: the cabinet and list the arcade will copy from handoff/arcade/.
 const ARCADE_DIR = new URL('../handoff/arcade/', import.meta.url).pathname;
 const arcadeUp = async ctx => ctx.route('https://arcade.gryskll.com/**', async r => {
@@ -44,10 +49,10 @@ for (const [label, opts] of [['phone', devices['iPhone 13']], ['desktop', { view
     ok(!overflow, `${label} ${p} no sideways scroll`);
   }
   await page.goto(base + '/shop/'); await page.waitForSelector('.product');
-  ok(await page.locator('.product').count() === 15, `${label} shop shows 15 collectibles`);
+  ok(await page.locator('.product').count() === shopList.items.length, `${label} shop shows every item from the live shop`);
   await page.getByRole('button', { name: 'Mean Mugs' }).click();
-  ok(await page.locator('.product').count() === 1, `${label} shop filter works`);
-  ok((await page.locator('.product a.btn').first().getAttribute('href')).startsWith('https://gryskll.square.site/'), `${label} Get it links to Square Online`);
+  ok(await page.locator('.product').count() === shopList.items.filter(i => i.collections.includes('mugs')).length, `${label} shop filter works`);
+  ok((await page.locator('.product a.btn').first().getAttribute('href')).startsWith(storeBase + '/shop/p/'), `${label} Get it opens the Squarespace shop`);
 
   await page.goto(base + '/');
   await page.waitForFunction(() => document.querySelector('[data-arcade-chips] a')?.textContent === 'CASTLEMANIA');

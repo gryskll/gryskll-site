@@ -1,35 +1,43 @@
-# Moving gryskll.com to Cloudflare
+# Moving gryskll.com to the new site
 
-**Status: plan only. Nothing has moved.** Today gryskll.com's DNS and site are at Squarespace, and gryCE (gryce.gryskll.com) and the GRYSKLL Arcade (arcade.gryskll.com) each live on Cloudflare Pages through one CNAME record in Squarespace DNS.
+**Status: plan only. Nothing has moved.** Checked against the live records on December 30, 2026. This replaces the older plan, which had two things wrong: gryskll.com is registered at **GoDaddy**, not Squarespace (Squarespace runs its DNS), and the shop now stays on Squarespace.
 
-The order below keeps email and gryCE working the whole way, and keeps the Squarespace site up until the new one is checked.
+## Records that have to come along
 
-## Before anything moves
+| Name | Type | Value |
+|---|---|---|
+| @ | MX | mx.zoho.com (10), mx2.zoho.com (20), mx3.zoho.com (50) |
+| @ | TXT | `v=spf1 include:zohomail.com ~all` |
+| @ | TXT | the zoho-verification line |
+| zmail._domainkey | TXT | the Zoho DKIM key (copy it whole from Squarespace) |
+| gryce | CNAME | gryce.pages.dev |
+| arcade | CNAME | gryskll-arcade.pages.dev |
+| decks | CNAME | wgry-decks.pages.dev |
+| cca | CNAME | collective-content-assistant.pages.dev |
+| @ and www | A, CNAME | Squarespace, until Part 3 |
 
-1. **Write down every DNS record at Squarespace.** Squarespace, Domains, gryskll.com, DNS. Screenshot every record. Look hardest for email records (MX, plus TXT records for SPF, DKIM and DMARC), Google or Zoho verification records, and the `gryce` CNAME. Dragon's Pitchfork had mail records nobody remembered. Missing one breaks email.
-2. **Find out where gryskll.com is registered.** If Squarespace is also the registrar, registration can stay there. Only the nameservers change.
-3. **List every Squarespace page address** and fill in `public/_redirects`, so old links from Instagram, Patreon and press (like the AP News release) still land somewhere.
-4. **Build and check the new site on its workers.dev address** (SETUP.md). Go through every page on a phone.
-5. **Lower the TTL** on the Squarespace records to the lowest it allows, a day ahead, so the switch spreads faster.
+This list came from looking records up by name, so it can miss one. Compare it with the full list in Squarespace, Domains, gryskll.com, DNS before Part 1. `spotifypod` and `applepod`, which the podcast notes link to, don't answer today.
 
-## Move day
+## Part 1. Move the DNS, with nothing visible changing
 
-6. **Add gryskll.com to Cloudflare.** Cloudflare dashboard, as the account that owns gryCE's Pages project: Add a domain, gryskll.com, Free plan. Cloudflare scans and imports the existing records. Compare its list against your screenshots record by record, and add anything missing. At this point, leave the root and www records pointing at Squarespace.
-7. **Check the gryce record in Cloudflare.** It should be a CNAME from `gryce` to the gryCE Pages project's pages.dev address. Keep it **DNS only** (grey cloud) for the switch. In the Pages project, Custom domains, gryce.gryskll.com should still show Active after nameservers change. If it asks to verify again, follow its prompt.
-8. **Change the nameservers** at the registrar to the two Cloudflare gives you. Wait until Cloudflare emails that gryskll.com is active (minutes to a few hours). The Squarespace site still shows, because the root records still point there.
-8b. **Check the arcade record in Cloudflare the same way.** A CNAME from `arcade` to the gryskll-arcade Pages project's pages.dev address, **DNS only** (grey cloud). In that Pages project, Custom domains, arcade.gryskll.com should still show Active. Open https://arcade.gryskll.com and play one game.
-9. **Send a test email to and from a gryskll.com address**, and sign in to gryCE. Both must work before going further.
+1. Cloudflare, the account that runs gryCE: Add a domain, gryskll.com, Free plan. Compare every record with the table and with Squarespace. All CNAMEs **DNS only** (grey cloud).
+2. GoDaddy, gryskll.com, Nameservers: change to the two Cloudflare gives. This can take from minutes to two days to reach everybody.
+3. When Cloudflare says active: send an email to and from a gryskll.com address, sign in to gryCE, play a song on Decks, open the arcade and the CCA. The Squarespace site still shows.
 
-## Switching the site
+## Part 2. Give the shop its own address
 
-10. Delete the root (`@`) and `www` records that point at Squarespace, then right away add gryskll.com and www.gryskll.com as Custom Domains on the `gryskll-site` Worker (or uncomment the routes in `wrangler.jsonc` and merge). The site is down for a minute or two between these, so do it late at night. Cloudflare makes the certificates. A security warning for a few minutes is normal.
-11. **Point www at the root**: Cloudflare, Rules, Redirect Rules, www.gryskll.com to https://gryskll.com, keep the path.
-12. Swap `public/robots.txt` for the launch version, remove `noindex` and `X-Robots-Tag`, set `mockup: false` in `js/config.js`, merge.
-13. Keep the Squarespace subscription running for 30 days as a fallback. To back out, put the old root and www records back.
+4. Squarespace, Domains: connect `shop.gryskll.com` as a third-party subdomain, and add the two CNAME records it shows to Cloudflare, DNS only.
+5. When it says Connected, open https://shop.gryskll.com/shop. It forwards to www.gryskll.com until step 7, because Squarespace sends every connected address to the primary one.
 
-## Not changing
+## Part 3. Switch
 
-- gryCE's address and Supabase sign-in stay the same.
-- arcade.gryskll.com stays on its Pages project, unchanged.
-- Email stays with whoever hosts it today.
-- The shop moves separately (SHOP.md). It can move before or after DNS.
+Do this late at night, on a day nobody is announcing anything. Never the day before a release.
+
+6. On a branch, run `python3 scripts/launch.py`, run the tests, open a pull request, and merge only when Shaah says merge. Don't merge before step 7, or shop links have nowhere to go.
+7. Squarespace: make `shop.gryskll.com` the primary domain. Put one item in the cart and go as far as checkout.
+8. Cloudflare: delete the @ and www records that point to Squarespace, then add www.gryskll.com and gryskll.com as Custom Domains on the `gryskll-site` Worker. Add a redirect rule from gryskll.com to https://www.gryskll.com, keeping the path. www stays the main address, as it is today, so old links and search results keep working.
+9. Check on a phone: home, /mcp, /early (send one test), one podcast episode plays, one shop item opens at shop.gryskll.com, one old game address, and email.
+
+**To back out:** put the Squarespace @ and www records back in Cloudflare and make www.gryskll.com primary in Squarespace again. Both copies of the site stay up.
+
+Keep the Squarespace plan. The shop, the contact and application forms, the podcast audio and most of the artwork still live there.

@@ -40,9 +40,10 @@
     v.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.dataset.yt)}?autoplay=1" title="${esc(v.dataset.title || 'Video')}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
   }));
 
-  // Links written as store:/product/... point into the Square Online store
+  // Links written as store:/product/... open the shop (storeBase in config.js)
   window.storeLink = h => h && h.startsWith('store:') ? C.storeBase + h.slice(6) : h;
   document.querySelectorAll('a[href^="store:"]').forEach(a => { a.href = window.storeLink(a.getAttribute('href')); });
+  document.querySelectorAll('a[href^="/shop/p/"], a[href="/shop/music"], a[href^="/shop/merch"]').forEach(a => { a.href = C.storeBase + a.getAttribute('href'); });
 
   // Forms that have nowhere to send yet say so instead of pretending
   document.querySelectorAll('form[data-mockup-form]').forEach(f => f.addEventListener('submit', e => {
@@ -52,4 +53,5 @@
   }));
 
   fillArt();
+  document.head.append(Object.assign(document.createElement('script'), { src: '/js/analytics.js' }));
 })();
